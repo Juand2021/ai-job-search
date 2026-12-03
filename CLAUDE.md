@@ -16,8 +16,8 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 <!-- Updated 2026-11-24 with Juan Diego's own answers in the project thread (Periferia IT Group internship,
 finished coursework, targets, salary, deal-breakers, Microsoft certifications). Lines marked PENDIENTE
 are still unconfirmed and must not be used in documents until he confirms them.
-CONFIDENTIALITY: the internal AI project built at Periferia must never be named in any document;
-describe only what was built, the tools learned and the tech stack. -->
+CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 3 Dec 2026 the candidate allows naming it, but never describe what the product does; describe only his part in it
+(analysing how model routers work, custom MCP services, RAG for information understanding, LLM and NLP applied to the company's context). -->
 
 ### Identity
 - **Name:** Juan Diego Chaves Guerrero
@@ -47,12 +47,13 @@ describe only what was built, the tools learned and the tech stack. -->
 ### Professional Experience
 - **AI Engineering Intern** (Spanish: Practicante de Ingeniería de IA) (15 Jun 2026 - 16 Dec 2026) - **Periferia IT Group** (Bogotá, Colombia; hybrid), AI Tower
   - Member of the company's AI Tower, building AI-based solutions and automations for internal teams
-  - Contributed to the development of an internal AI project (name confidential) and built AI automations on top of it
+  - Contributed to the development of Perxia, an internal AI project (may be named; never describe what the product does) and built AI automations on top of it
+  - On Perxia: analysed how model routers work, built custom MCP services, implemented RAG for information understanding, and specialised in LLMs and NLP applied to the company's context
   - Built AI automations for the accounting, software and human-resources teams and helped those teams implement them (no time-saving figure yet: do not claim one)
   - Agentic development with Claude Code (main strength), Cursor, Google Antigravity and OpenCode: subagents, prompt engineering, AI integrations and automations
   - Connected AI agents to existing tools through MCP servers (Supabase, databases, frontend and backend development tools) and built custom MCP servers
   - Stack: Python, TypeScript, Node.js, Electron desktop apps, Supabase, Google Firestore
-- **IT Service Desk Analyst - Intern** (2022, 6 months) - **Soluciones Empresariales 360° (SOE 360)** (Bogotá, Colombia)
+- **IT Analyst** (Spanish: Analista de TI; internship, 2022, 6 months) - **Soluciones Empresariales 360° (SOE 360)** (Bogotá, Colombia)
   - Early adopter of ChatGPT in its first months, using it to draft code and adjust IT solutions for the service desk
   - Handled incident resolution applying ITIL best practices; registered, categorized and tracked tickets end-to-end
   - Technical support on software and network connectivity; documented recurring solutions to reduce resolution times
@@ -60,7 +61,7 @@ describe only what was built, the tools learned and the tech stack. -->
 ### Independent Projects
 - **Planorama - Intelligent Event Recommender** (2024): web event-recommendation platform for Bogotá with a conversational interface; TF-IDF engine returning relevant results in under 2 seconds; geolocated event map. Python, Streamlit, TF-IDF, Pandas, Folium.
 - **HeartAttackPrevention - Cardiac Risk Predictor** (2025): predictive web app estimating heart-attack risk; Decision Tree trained on a large public dataset, 85.5% accuracy through data preprocessing; won the Universidad Jorge Tadeo Lozano Engineering Fair. Python, Scikit-learn, GridSearchCV, HTML, CSS.
-- **TadIA - Android Academic Assistant** (2026): Android app for Tadeo students with authentication flows and academic module navigation; Material Design 3, Android API 26+. Kotlin, Jetpack Compose.
+- **TadIA - Android Academic Assistant** (2026, removed from the master CVs on 3 Dec 2026; use only if a posting asks for Android): Android app for Tadeo students with authentication flows and academic module navigation; Material Design 3, Android API 26+. Kotlin, Jetpack Compose.
 
 ### Technical Skills
 - **Primary:** RAG systems, LangGraph graph-based agent workflows, vector databases, information indexing for fast retrieval, agentic development (Claude Code, Cursor, Google Antigravity), MCP servers (integrating and building), subagent orchestration, prompt engineering, AI automation, Python
@@ -153,7 +154,7 @@ After creating or updating a CV or cover letter, re-read the generated file and 
 ### Quality
 - [ ] No LaTeX syntax errors (balanced braces, correct commands)
 - [ ] CV language matches the posting's language (Spanish posting -> Spanish CV, English posting -> English CV)
-- [ ] The internal AI project from Periferia IT Group is never named (confidential)
+- [ ] Perxia (Periferia IT Group) may be named, but what the product does is never described (confidential)
 - [ ] No spelling or grammar errors
 - [ ] Agentic coding / AI tooling references mention **Claude Code** by name
 - [ ] Cover letter is addressed to the correct person (or "Dear Hiring Manager" if unknown)

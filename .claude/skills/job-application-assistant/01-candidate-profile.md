@@ -41,6 +41,7 @@ Bogotá, Colombia (hybrid). Part of the company's AI Tower. Spanish title: Pract
 - Contributed to the development of Perxia, an internal AI project (may be named; never describe what the product does) and built AI automations on top of it
 - On Perxia: analysed how model routers work, built custom MCP services, implemented RAG for information understanding, and specialised in LLMs and NLP applied to the company's context
 - Built AI automations for the accounting, software and human-resources teams and helped those teams implement them. No time-saving claim or figure until the candidate supplies one
+- For each of those teams he analysed the team's requirement first and built the solution on it (candidate's own words in the project thread, 24 Nov 2026; written here 3 Dec 2026)
 - Agentic software development with Claude Code (main strength), Cursor, Google Antigravity and OpenCode (OpenCode: keep out of the competencies list), including subagents, prompt engineering, AI connections and automations
 - Connected AI agents to existing tools through MCP servers (Supabase, databases, frontend and backend development tools) and built custom MCP servers
 - Stack: Python, TypeScript, Node.js, Electron (desktop apps), Supabase, Google Firestore

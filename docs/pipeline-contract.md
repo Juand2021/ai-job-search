@@ -142,3 +142,31 @@ computer; `/sincronizar` reconciles them with the artifact.
 
 Stage changes made in the dashboard (the phone) are written as events with
 `fuente: "manual"`, so they merge like any other event.
+
+**Collection `vacantes`**, one document per vacancy found (by `/scrape-navegador`,
+`/postular` or by hand), document id = the same `<folder>` its application would
+get, so the dashboard's "Historial de vacantes" joins a vacancy to its
+application by id:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `company`, `role` | string | as they will be written in the tracker |
+| `url` | string | direct `https://` link to the posting; the user applies from it |
+| `found_at` | string | `YYYY-MM-DD` |
+| `fit` | number, optional | fit score 0-100 when one was computed |
+| `ajuste`, `modalidad`, `fuente`, `nota` | string, optional | quick fit (★), work mode, where it was found, one line of context |
+
+Ticking "Ya apliqué" in the dashboard creates `postulaciones/<id>` (status
+`applied`, one `enviada` event with `fuente: "manual"`, `origen: "historial"`) or
+moves an existing `borrador` to `enviada`. Unticking reverts only what the tick
+did. `/sincronizar` brings those documents to the local tracker like any other.
+
+**Document `sync/gmail`** holds the state of the automatic Gmail check:
+`last_run` (ISO 8601), `cuenta`, `processed_message_ids` (at most 1000) and
+`ultimo_resumen` (one line). The scheduled task "Revisar respuestas de empresas
+en Gmail" (07:47, 13:47 and 19:47 Bogotá) reads new employer mail and appends
+events with `fuente: "gmail"` and `ref` = the Gmail link of the message, so the
+dashboard can show the reply and link to it. Unlike interactive `/gmail-sync`,
+it writes without asking, but only to the dashboard (never the repo), never
+proposes `contratado` or `oferta_rechazada`, never moves an application
+backwards, and leaves ambiguous mail for the user in its summary.

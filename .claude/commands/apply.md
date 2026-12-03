@@ -101,6 +101,21 @@ Also read the most recent existing CV and cover letter files for concrete struct
 
 *The master candidate profile (`01-candidate-profile.md`), the master CV (`cv/main_example.tex`, English; `cv/main_example_es.tex`, Spanish), and CLAUDE.md's Candidate Profile section are the sole source of truth for facts; existing tailored CVs may be read for structure and phrasing only, never as a source of claims.*
 
+### Step 2a: Requirement map (before writing a line of the CV)
+
+The CV has to read as if it were written for this posting, without one claim the profile does not back. Build this map first, keep it in working memory, and write the CV from it:
+
+1. **List the posting's requirements in its own words**, one row each, split into `required` (must-have, "indispensable", "requisitos") and `preferred` (nice-to-have, "deseable", "plus"). Keep the posting's exact term (`LangChain`, `Azure OpenAI`, `agentes de IA`, `CI/CD`), not a paraphrase. Order them as the posting stresses them: title and first bullets first.
+2. **Find the evidence for each row** in the three sources of truth (`01-candidate-profile.md`, the master CV in the CV's language, CLAUDE.md's Candidate Profile). Mark each row `fuerte` (done in a job or shipped project), `parcial` (coursework, certification, adjacent tool) or `brecha` (nothing). Note where the evidence lives (Periferia bullet, a project, a certification).
+3. **Write the CV from the map, in this order of effort:**
+   - **Profile line and headline:** name the posting's role in the posting's language where the profile supports it (the candidate accepted "Ingeniero de IA" / "AI Engineer"), then the 3 strongest `fuerte` matches to this posting's top requirements, in the posting's terms.
+   - **Key skills:** reorder so the posting's required terms come first, in the posting's spelling; drop skills the posting does not care about when space is needed. Never add a skill with no evidence row.
+   - **Experience bullets:** reorder each role's bullets so the ones that prove the top requirements come first; rewrite them with the posting's terms where the fact stays identical (for example "automatizaciones de IA" -> "agentes de IA" only if the bullet really was an agent). The Periferia internal project stays unnamed (confidential): describe what was built, the tools and the stack.
+   - **Projects and certifications:** keep the ones that cover a requirement no job bullet covers; cut the rest first when the page is full.
+   - **`parcial` rows** may appear with honest wording ("formación certificada en Azure Machine Learning", "en cursos"), never as job experience.
+   - **`brecha` rows** stay out of the CV. List them in the final report so the user knows what an interviewer may ask.
+4. **Target:** every `required` row that is `fuerte` or `parcial` must appear in the CV text in the posting's own term. Step 5d measures this with `tools/keyword_coverage.py`; below 80% of the coverable required terms, revise before Step 3.
+
 ### Requirement coverage (both documents)
 - **Every requirement the posting states gets addressed - matched or honestly gapped, never silently omitted.** A stated requirement the candidate lacks (a tool, a clearance, years of experience) is acknowledged with an honest bridge ("not in my daily toolkit yet; a natural extension of X"), because omission reads as hiding once an interviewer asks. Build the requirement list from Step 1 and check both drafts against it before Step 3.
 - **Engage nice-to-haves by name** where the profile supports honest adjacency (e.g. "conceptually aligned with <named tool>"), and use the posting's own term over a synonym wherever it is truthfully applicable - including in CV section headings (a posting hiring for "MLOps" should find a heading containing "MLOps", not only a paraphrase).
@@ -329,7 +344,13 @@ cd cv && pdftotext -layout -enc UTF-8 main_<company>_<role>.pdf main_<company>_<
 
 Failures here are template-level problems: fix them in the `<CV_EXT>` source (e.g. print the email as text rather than icon-only), then re-run 5a–5c and re-extract. If a custom template's layout fundamentally scrambles extraction order, tell the user prominently — they may be trading ATS compatibility for looks.
 
-**3. Keyword coverage.** Reuse the required/preferred keyword list you extracted in Step 1 — do not re-derive it. Match each keyword against the extracted text, **in the posting's language** (when the posting's language differs from the CV language — e.g. a Danish posting against an English CV — a concept the CV legitimately covers in its own language counts as synonym-only; note the language difference). Report a table:
+**3. Keyword coverage.** Reuse the required/preferred keyword list you extracted in Step 1 — do not re-derive it. Write it as JSON to the scratchpad (`[{"term": "...", "priority": "required"|"preferred", "aliases": [...]}]`, aliases only for spellings of the same term, such as an acronym and its expansion) and count it mechanically:
+
+```bash
+python3 tools/keyword_coverage.py --text cv/main_<company>_<role>.txt --keywords "${SCRATCHPAD:?}/keywords.json"
+```
+
+Report its `required` and `preferred` percentages in Step 6, and use its list as the starting point for the table below. Match each keyword against the extracted text, **in the posting's language** (when the posting's language differs from the CV language — e.g. a Danish posting against an English CV — a concept the CV legitimately covers in its own language counts as synonym-only; note the language difference). Report a table:
 
 | Keyword | Priority | Status | Note |
 |---------|----------|--------|------|

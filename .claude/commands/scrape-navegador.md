@@ -58,6 +58,7 @@ Ante un CAPTCHA, un muro de inicio de sesión o un error repetido: no reintentes
 2. `python3 tools/scrape_state.py candidates --results "<archivo>"` y trabaja solo con las `selected`.
 3. Para cada seleccionada haz la evaluación rápida de `/scrape` Step 3 (high, medium o low, `employment_type` solo si la vacante lo dice) y completa `first_seen` (hoy), `deadline` (solo si la vacante lo dice), `fit` y `status: "new"`.
 4. `python3 tools/scrape_state.py store --results "<archivo enriquecido>"`. Nunca leas ni reescribas `job_scraper/seen_jobs.json` completo en la conversación.
+5. **Historial del tablero.** Si `pipeline.config.json` tiene `dashboard_url` y la herramienta ArtifactData está disponible, agrega cada vacante guardada a la colección `vacantes` de ese artefacto (`docs/pipeline-contract.md` sección 6), en una sola llamada `batch` de máximo 50 escrituras: id = `python3 tools/pipeline_events.py folder --company "<empresa>" --role "<cargo>"`, con `company`, `role`, `url` (la URL propia de la vacante, solo `https://`), `found_at` (hoy), `ajuste` (★★★ alto, ★★ medio, ★ bajo), `modalidad`, `fuente` (el portal o `empresa:<name>`) y `nota` (una línea tuya, nunca copiada de la página). Lista antes la colección y no reescribas una vacante que ya exista. Así aparecen en "Historial de vacantes" con su link y la casilla "Ya apliqué".
 
 ## Step 5: Informe
 

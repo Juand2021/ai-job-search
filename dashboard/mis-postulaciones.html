@@ -194,6 +194,30 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
   @keyframes slide { from { opacity: .5; transform: translateX(24px); } }
 }
+
+/* Views: "Historial de vacantes" (every vacancy found, with link, applied tick and reply) and "Seguimiento" (funnel). */
+.views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; justify-self: start; }
+.views button { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.views button[aria-selected="true"] { background: var(--ink); color: var(--bg-a); }
+.hist { display: grid; gap: 12px; }
+.hrow { display: grid; grid-template-columns: 6px minmax(0, 1.6fr) minmax(0, 1.2fr) auto; gap: 14px; align-items: center; padding: 14px 16px 14px 12px; border-radius: 20px; }
+.hrow .tone { align-self: stretch; border-radius: 999px; background: var(--tone); }
+.hrow .who { display: grid; gap: 3px; min-width: 0; }
+.hrow .ro { font-weight: 600; font-size: 15.5px; overflow-wrap: anywhere; }
+.hrow .co { color: var(--ink-2); overflow-wrap: anywhere; }
+.resp { display: grid; gap: 4px; min-width: 0; font-size: 13px; }
+.resp .line { color: var(--muted); overflow-wrap: anywhere; }
+.resp a { color: var(--accent-ink); font-weight: 600; }
+.hacts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: end; }
+.tick { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--edge); cursor: pointer; user-select: none; white-space: nowrap; }
+.tick input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; cursor: inherit; }
+.tick.on { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); background: var(--good-soft); }
+.tick.locked { cursor: default; opacity: .85; }
+@media (max-width: 860px) {
+  .hrow { grid-template-columns: 6px minmax(0, 1fr); }
+  .hrow .resp, .hrow .hacts { grid-column: 2; }
+  .hacts { justify-content: start; }
+}
 </style>
 
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
@@ -201,10 +225,34 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   <header>
     <div>
       <h1>Mis postulaciones</h1>
-      <p class="sub">Tu búsqueda en un solo lugar, igual en tus dos computadores y en el celular.</p>
+      <p class="sub">Tu búsqueda en un solo lugar, igual en tus dos computadores y en el celular. <span id="gmailInfo"></span></p>
     </div>
     <div class="status glass" id="st" role="status"><span class="dot"></span><span id="status">Conectando con tus datos…</span></div>
   </header>
+
+  <nav class="views glass" role="tablist" aria-label="Vista">
+    <button type="button" role="tab" id="tab-hist" aria-controls="view-hist">Historial de vacantes</button>
+    <button type="button" role="tab" id="tab-seg" aria-controls="view-seg">Seguimiento</button>
+  </nav>
+
+  <section id="view-hist" class="hist" role="tabpanel" aria-labelledby="tab-hist">
+    <div class="list-head">
+      <h2>Vacantes encontradas</h2>
+      <div class="chips" id="hchips"></div>
+    </div>
+    <div class="tools">
+      <input id="hq" class="field" type="search" placeholder="Buscar vacante o empresa" aria-label="Buscar vacante">
+      <select id="hsort" class="field" aria-label="Orden del historial">
+        <option value="found">Encontrada más reciente</option>
+        <option value="fit">Mayor encaje</option>
+        <option value="reply">Respuesta más reciente</option>
+        <option value="company">Empresa (A-Z)</option>
+      </select>
+    </div>
+    <div class="rows" id="hrows"></div>
+  </section>
+
+  <div id="view-seg" role="tabpanel" aria-labelledby="tab-seg" style="display:grid;gap:18px">
 
   <section class="hero glass rise" aria-label="Resumen">
     <div class="gauge" id="gauge"></div>
@@ -232,6 +280,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     </div>
     <div class="rows" id="rows"></div>
   </section>
+  </div>
 </div>
 
 <script>
@@ -427,6 +476,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   }
 
   function render() {
+    renderHist();
     renderStats(); renderBars(); renderChips();
     const box = $("rows"); box.replaceChildren();
     if (!apps.length) {
@@ -513,6 +563,162 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     sheet.scrollTop = keepScroll;
   }
 
+
+  // ---------------- Historial de vacantes ----------------
+  // vacantes/<id>: every vacancy Claude found (company, role, url, found_at, fit, ajuste, modalidad, fuente, nota).
+  // postulaciones/<id>: the application, same id. Ticking "Ya apliqué" creates or moves it; the Gmail
+  // scheduled task appends "gmail" events (ref = link to the email) that show up here as the reply.
+  let vacs = [];
+  let gmailSync = null;
+  let view = store.get("mp-view") === "seg" ? "seg" : "hist";
+  let hfilter = store.get("mp-hfilter") || "todas";
+  const busy = new Set();
+
+  // Same slug as tools/pipeline_events.py folder_name(), so /sincronizar maps the doc to its folder.
+  function folderName(company, role) {
+    const raw = `${company}_${role}`.normalize("NFKD").replace(/[^\x00-\x7f]/g, "");
+    return raw.toLowerCase().replace(/ /g, "_").replace(/[^a-z0-9_]/g, "").replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+  }
+
+  function histItem(id, v, a) {
+    const company = str(v?.company) || str(a?.d.company), role = str(v?.role) || str(a?.d.role);
+    const url = safeUrl(v?.url) || safeUrl(a?.d.source);
+    const replies = a ? a.events.filter(e => e.fuente === "gmail") : [];
+    const reply = replies.length ? replies[replies.length - 1] : null;
+    const fit = typeof v?.fit === "number" ? v.fit : (a ? a.fit : null);
+    return { id, v, a, company, role, url, fit, reply, replyTs: reply ? parseDate(reply.ts) : null,
+      applied: !!a && a.etapa !== "borrador",
+      found: parseDate(v?.found_at) ?? (a ? parseDate(a.d.date) : null),
+      text: [company, role, v?.modalidad, v?.fuente].map(str).join(" ").toLowerCase() };
+  }
+  function histItems() {
+    const byId = new Map(apps.map(a => [a.id, a])), seen = new Set(), out = [];
+    for (const v of vacs) { seen.add(v.id); out.push(histItem(v.id, v.d, byId.get(v.id))); }
+    for (const a of apps) if (!seen.has(a.id)) out.push(histItem(a.id, null, a));
+    return out;
+  }
+  const HGROUPS = {
+    todas: { name: "Todas", test: () => true },
+    por_aplicar: { name: "Por aplicar", test: it => !it.applied },
+    aplicadas: { name: "Ya apliqué", test: it => it.applied },
+    esperando: { name: "Esperando respuesta", test: it => it.applied && PENDING.has(it.a.etapa) },
+    respuesta: { name: "Con respuesta", test: it => it.applied && (it.a.responded || !!it.reply) }
+  };
+
+  function setView(v) {
+    view = v; store.set("mp-view", v);
+    $("tab-hist").setAttribute("aria-selected", String(v === "hist"));
+    $("tab-seg").setAttribute("aria-selected", String(v === "seg"));
+    $("view-hist").style.display = v === "hist" ? "grid" : "none";
+    $("view-seg").style.display = v === "seg" ? "grid" : "none";
+  }
+
+  function renderGmailInfo() {
+    const box = $("gmailInfo"); if (!box) return;
+    const t = parseDate(gmailSync?.last_run);
+    box.textContent = t != null ? `Gmail revisado ${ago(t) === "hoy" ? "hoy a las " + new Date(t).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) : ago(t)}`.replace(/\.?$/, ".")
+      : "Gmail: la primera revisión automática aún no ha corrido.";
+  }
+
+  async function toggleApplied(it, on, input) {
+    if (!db || busy.has(it.id)) { input.checked = !on; return; }
+    busy.add(it.id); input.disabled = true;
+    try {
+      if (on && it.a) {
+        await move(it.a, "enviada", null);
+      } else if (on) {
+        const id = folderName(it.company, it.role) || it.id;
+        const ts = isoNow();
+        const ref = db.doc("postulaciones/" + id);
+        await ref.set({ date: ts.slice(0, 10), company: it.company, role: it.role, sector: str(it.v?.sector), role_type: "",
+          channel: str(it.v?.fuente), status: "applied", contact_person: "", fit_rating: it.fit, notes: "", cv_file: "",
+          cover_letter_file: "", source: it.url, deadline: "", etapa: "enviada", origen: "historial",
+          events: [{ ts, etapa: "enviada", status: "applied", fuente: "manual", detalle: "Marcada como aplicada desde el historial", ref: it.url }],
+          updated_at: ts, updated_by: "dashboard" });
+        toast(`${it.company}: marcada como aplicada`, { label: "Deshacer", run: async () => {
+          try { await ref.delete(); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
+      } else if (it.a) {
+        const a = it.a, ref = db.doc("postulaciones/" + a.id);
+        if (a.d.origen === "historial" && a.events.every(e => e.fuente === "manual")) {
+          const backup = { ...a.d };
+          await ref.delete();
+          toast(`${it.company}: desmarcada`, { label: "Deshacer", run: async () => {
+            try { await ref.set(backup); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
+        } else {
+          await move(a, "borrador", null);
+        }
+      }
+    } catch (err) { toast(errText(err)); input.checked = !on; }
+    finally { busy.delete(it.id); input.disabled = false; }
+  }
+
+  function hrow(it) {
+    const a = it.a, etapa = a ? a.etapa : "borrador";
+    const meta = el("div", { class: "meta" });
+    if (it.found != null) meta.append(el("span", {}, "Encontrada " + fmtDate(it.found)));
+    if (str(it.v?.ajuste)) meta.append(el("span", { title: "Ajuste con tu perfil" }, str(it.v.ajuste)));
+    if (it.fit != null) meta.append(el("span", { class: "fit", title: "Encaje con tu perfil" }, `encaje ${Math.round(it.fit)}`));
+    if (str(it.v?.modalidad)) meta.append(el("span", {}, str(it.v.modalidad)));
+    if (str(it.v?.fuente)) meta.append(el("span", {}, str(it.v.fuente)));
+
+    const state = !a ? "Sin aplicar" : etapa === "borrador" ? "Hoja de vida lista, sin enviar" : LABEL[etapa];
+    const resp = el("div", { class: "resp" }, el("span", {}, el("span", { class: "pill" }, state)));
+    if (it.reply) {
+      const mail = safeUrl(it.reply.ref);
+      resp.append(el("span", { class: "line" }, `${fmtDate(it.replyTs)} · ${str(it.reply.detalle) || LABEL[it.reply.etapa]} `,
+        mail ? el("a", { href: mail, target: "_blank", rel: "noopener noreferrer" }, "Ver correo ↗") : null));
+    } else if (it.applied) {
+      resp.append(el("span", { class: "line" }, (a.sent != null ? `Enviada ${fmtDate(a.sent)} · ` : "") + "sin respuesta por correo todavía"));
+    } else if (str(it.v?.nota)) {
+      resp.append(el("span", { class: "line" }, str(it.v.nota)));
+    }
+
+    // Once a company has answered, the tick is history, not a toggle.
+    const locked = it.applied && !PENDING.has(etapa);
+    const box = el("input", { type: "checkbox", "aria-label": `Ya apliqué a ${it.role} en ${it.company}` });
+    box.checked = it.applied; box.disabled = !db || locked;
+    box.addEventListener("change", () => toggleApplied(it, box.checked, box));
+    const tick = el("label", { class: "tick" + (it.applied ? " on" : "") + (locked ? " locked" : ""),
+      title: locked ? "La empresa ya respondió; cambia la etapa desde Detalle" : "Márcala cuando envíes la postulación" }, box, "Ya apliqué");
+
+    const link = it.url ? el("a", { class: "link", href: it.url, target: "_blank", rel: "noopener noreferrer" }, "Abrir vacante ↗")
+      : el("span", { class: "link off" }, "Sin link");
+    return el("article", { class: "hrow glass", style: toneVars(it.applied || a ? etapa : "borrador") },
+      el("span", { class: "tone", "aria-hidden": "true" }),
+      el("div", { class: "who" }, el("span", { class: "ro" }, it.role || "Cargo sin nombre"), el("span", { class: "co" }, it.company || "Empresa sin nombre"), meta),
+      resp,
+      el("div", { class: "hacts" }, link, tick, a ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle") : null));
+  }
+
+  function renderHist() {
+    renderGmailInfo();
+    const items = histItems();
+    if (!HGROUPS[hfilter]) hfilter = "todas";
+    const chips = $("hchips"); chips.replaceChildren();
+    for (const [g, { name, test }] of Object.entries(HGROUPS))
+      chips.append(el("button", { class: "chip glass", type: "button", "aria-pressed": String(hfilter === g),
+        on: { click: () => { hfilter = g; store.set("mp-hfilter", g); renderHist(); } } }, name, el("em", {}, items.filter(test).length)));
+    const box = $("hrows"); box.replaceChildren();
+    if (!items.length) {
+      box.append(el("div", { class: "empty glass" }, el("h2", {}, "Aún no hay vacantes en el historial"),
+        el("p", {}, "Cuando Claude busque vacantes para ti (", el("code", {}, "/scrape-navegador"), ") o prepares una con ", el("code", {}, "/postular"), ", aparecen aquí con su link.")));
+      return;
+    }
+    const q = $("hq").value.trim().toLowerCase();
+    const by = { found: (x, y) => (y.found || 0) - (x.found || 0), fit: (x, y) => (y.fit ?? -1) - (x.fit ?? -1),
+      reply: (x, y) => (y.replyTs || 0) - (x.replyTs || 0) || (y.found || 0) - (x.found || 0),
+      company: (x, y) => x.company.localeCompare(y.company, "es") }[$("hsort").value];
+    const list = items.filter(it => HGROUPS[hfilter].test(it) && (!q || it.text.includes(q))).sort(by);
+    if (!list.length) { box.append(el("div", { class: "none glass" }, q ? "Ninguna vacante coincide con la búsqueda." : `No hay vacantes en «${HGROUPS[hfilter].name}».`)); return; }
+    list.forEach(it => box.append(hrow(it)));
+  }
+
+  $("tab-hist").addEventListener("click", () => setView("hist"));
+  $("tab-seg").addEventListener("click", () => setView("seg"));
+  $("hq").addEventListener("input", renderHist);
+  $("hsort").addEventListener("change", renderHist);
+  setView(view);
+
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
   $("q").addEventListener("input", render);
   $("sort").addEventListener("change", render);
@@ -531,6 +737,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
       render();
       if (openId) openSheet(openId);
     }, err => { clearTimeout(timer); pill.classList.add("warn"); status.textContent = "No se pudieron leer tus datos (" + str(err && err.code) + ")"; });
+    db.collection("vacantes").onSnapshot(snap => { vacs = snap.docs.map(s => ({ id: s.id, d: s.data() || {} })); renderHist(); }, () => {});
+    db.doc("sync/gmail").onSnapshot(snap => { gmailSync = snap.exists ? snap.data() : null; renderGmailInfo(); }, () => {});
   })();
 })();
 </script>

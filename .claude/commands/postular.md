@@ -110,6 +110,10 @@ Do not stop to ask about the optional application-form fields. If the posting ha
 - If `open_pdf` is true and this session runs on the user's own computer, open the compiled CV PDF for them; otherwise give its path.
 - If `rebuild_dashboard` is true **and** `dashboard_url` is set, tell the user to run `/sincronizar` to push this application to the "Mis postulaciones" dashboard. Do not sync from here.
 
+### Override 8 - after Override 5: put the vacancy in the dashboard history
+
+If `dashboard_url` is set and the ArtifactData tool is available, upsert `vacantes/<folder>` in that artifact (contract section 6, collection `vacantes`) with `company` and `role` exactly as the tracker row holds them, `url` = the posting URL (omit when pasted as text), `found_at` = today, `fit` = the overall score, `fuente` = the posting's host and `nota` = one line in your own words. Read it first; when it exists, update only `fit` and `nota` with its `if_version`. Never write `postulaciones` from here: `/sincronizar` does that. If the tool or the URL is missing, skip silently; the next `/sincronizar` still carries the application.
+
 ---
 
 ## Step P2: Final report (in Spanish)
@@ -119,6 +123,7 @@ One message, in this order:
 1. **Encaje:** the overall fit score (and band) with a **3-line rationale** (strongest match, main gap, culture/career angle). Add the posting_guard verdict line and any ⚠ source-host line above it. For `buscar`, first name the job chosen from the shortlist.
 2. **Archivos creados:** the CV `.tex` and `.pdf` paths, and the cover letter paths or "sin carta de presentación (motivo: ...)".
 3. **Verificación ATS:** the Step 5d / CLAUDE.md "ATS & keyword verification" items as pass/fail, plus a one-line summary of the rest of the Step 6 checklist (all pass, or which items failed).
+   Add the requirement coverage from `tools/keyword_coverage.py` (`requisitos cubiertos: N%`, `deseables: N%`) and the `brecha` rows from Step 2a in one line ("no está en tu perfil: ..."), so the user knows what an interview may probe.
 4. **Tracker:** the row Step 6b wrote or updated (company, role, status `drafted`, fit_rating, deadline) and the `borrador` event appended, with the archived `job_posting.md` path.
 5. **Siguiente paso:**
    - Revisa el PDF y envía la postulación tú mismo: **esta herramienta nunca envía la postulación**; el clic final siempre es tuyo.

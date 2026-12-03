@@ -6,8 +6,7 @@ framework_version: 1.1.1
 
 <!-- Updated 2026-11-24 from 3_Hoja_de_Vida.pdf plus Juan Diego's own answers in the project thread.
 Items marked PENDIENTE are not confirmed: never put them in a document.
-CONFIDENTIALITY: never name the internal AI project built at Periferia IT Group. Describe only
-what was built, the tools learned and the tech stack. -->
+CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 3 Dec 2026 the candidate allows naming it, but never describe what the product does; describe only his part in it. -->
 
 ## Identity
 - **Name:** Juan Diego Chaves Guerrero
@@ -39,13 +38,14 @@ what was built, the tools learned and the tech stack. -->
 ### AI Engineering Intern - Periferia IT Group (15 Jun 2026 - 16 Dec 2026)
 Bogotá, Colombia (hybrid). Part of the company's AI Tower. Spanish title: Practicante de Ingeniería de IA (confirmed).
 - Built AI-based solutions and automations for internal teams as part of the AI Tower
-- Contributed to the development of an internal AI project (confidential - never name it) and built AI automations on top of it
+- Contributed to the development of Perxia, an internal AI project (may be named; never describe what the product does) and built AI automations on top of it
+- On Perxia: analysed how model routers work, built custom MCP services, implemented RAG for information understanding, and specialised in LLMs and NLP applied to the company's context
 - Built AI automations for the accounting, software and human-resources teams and helped those teams implement them. No time-saving claim or figure until the candidate supplies one
 - Agentic software development with Claude Code (main strength), Cursor, Google Antigravity and OpenCode (OpenCode: keep out of the competencies list), including subagents, prompt engineering, AI connections and automations
 - Connected AI agents to existing tools through MCP servers (Supabase, databases, frontend and backend development tools) and built custom MCP servers
 - Stack: Python, TypeScript, Node.js, Electron (desktop apps), Supabase, Google Firestore
 
-### IT Service Desk Analyst - Intern - Soluciones Empresariales 360° (SOE 360) (2022, 6 months)
+### IT Analyst (Analista de TI) - Soluciones Empresariales 360° (SOE 360) (2022, 6 months)
 Bogotá, Colombia
 - Early adopter of ChatGPT in its first months, using it to draft code and adjust IT solutions for the service desk (confirmed)
 - Handled incident resolution applying ITIL best practices; registered, categorized, and tracked tickets end-to-end in the incident management system

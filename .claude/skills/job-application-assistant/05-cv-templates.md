@@ -167,6 +167,12 @@ When the role sits outside your home domain, **lead with the domain-transfer arg
 **Spanish version, Ingeniero de IA:**
 > Ingeniero de IA enfocado en desarrollo agéntico, RAG y automatización con IA, con soluciones de IA creadas para equipos internos en la AI Tower de Periferia IT Group. Uso avanzado de Claude Code; construye flujos de agentes con LangGraph y conecta agentes a sistemas reales mediante MCP. Ingeniero de Sistemas (Universidad Jorge Tadeo Lozano) con tres certificaciones de Microsoft en IA y machine learning.
 
+**For Software Engineer roles (Profile 2, since 3 Dec 2026; masters `cv/main_example_swe.tex` / `cv/main_example_swe_es.tex`):**
+> Software Engineer focused on APIs and backend solutions, with AI-assisted development (Claude Code) as a multiplier of engineering good practices. Built internal software and AI integrations at Periferia IT Group (Python, TypeScript, Node.js, Supabase, MCP servers). Expert in Python and TypeScript; also Angular, Java, AWS and Kubernetes deployments.
+
+**Spanish version, Ingeniero de Software:**
+> Ingeniero de Software enfocado en APIs y soluciones backend, con desarrollo asistido por IA (Claude Code) para multiplicar las buenas prácticas de ingeniería. Software interno e integraciones de IA en Periferia IT Group (Python, TypeScript, Node.js, Supabase, servidores MCP).
+
 Never claim time savings or a metric for the Periferia automations until the candidate supplies one. "Systems Engineer" wording: see the open question in the thread (degree conferral is February 2027).
 
 Statements labeled *[Used for: <company>_<role>]* were extracted from archived application drafts by `/setup` Path A. They are **phrasing references, never fact sources**: when drafting from one, every factual claim still comes from `01-candidate-profile.md` - a past tailored draft does not vouch for its own accuracy.

@@ -59,6 +59,32 @@ site:linkedin.com/jobs "Ingeniero de IA" Colombia
 site:linkedin.com/jobs "Generative AI" engineer Colombia
 ```
 
+### Priority 1b: Software Engineer (second profile, since 3 Dec 2026)
+
+The candidate also targets Software Engineer roles (backend, APIs, full stack), ideally with AI / GenAI emphasis, at analyst / junior level. Use the Software Engineer master CVs for these.
+
+#### Plain terms (portal CLIs)
+
+```
+Ingeniero de Software
+Desarrollador Backend
+Desarrollador Full Stack
+Desarrollador Python
+Software Engineer
+Backend Engineer
+Junior Software Engineer
+Software Engineer GenAI
+```
+
+#### WebSearch-only (`site:` fallback)
+
+```
+site:co.computrabajo.com "ingeniero de software" Bogotá
+site:elempleo.com "desarrollador backend" Bogotá
+site:linkedin.com/jobs "Software Engineer" Bogotá
+site:linkedin.com/jobs "Backend Engineer" Colombia
+```
+
 ### Priority 2: DevOps / cloud with AI (Azure)
 
 Also of interest, always AI-related: DevOps with AI, AI deployment on Azure.

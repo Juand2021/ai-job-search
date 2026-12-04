@@ -68,6 +68,7 @@ CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 
 - **Secondary:** TypeScript, Node.js, Electron, Supabase, Google Firestore, SQL (SQL Server, SQL Developer), Pandas, Scikit-learn, Streamlit, Java (intermediate), Kotlin + Jetpack Compose, C#, JavaScript
 - **Domain:** AI solutions for business teams, machine learning fundamentals, data mining, recommendation systems, IT service management (ITIL)
 - **Software:** Git / GitHub, Scrum / Kanban, Microsoft Azure Machine Learning (certification coursework)
+- **Software engineering (stated by the candidate, 3 Dec 2026):** API development and backend solutions; Python and TypeScript at expert level; Angular; Java; deployments on AWS and Kubernetes; cloud tooling, DNS, the traffic layer (load balancing / routing) and the software development lifecycle; fundamentals of infrastructure and backend application development; uses AI tools at every step to multiply good engineering practices and efficiency; data analysis. Where and in which project each of these was used is still PENDIENTE: put them in skills / profile lines, never as a bullet of a specific job until the candidate names the context.
 
 ### Certifications
 - **Microsoft AI & ML Engineering Professional Certificate** - Microsoft (Coursera) - completed 27 Nov 2026 (5 courses; Credly badge pending claim). On the CV: one main entry with the 5 courses listed below it.
@@ -96,15 +97,18 @@ CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 
 ### What Excites You
 - Building AI agents, automations and AI-powered products
 - AI engineering combined with DevOps and cloud deployment (Azure)
+- Software engineering (APIs, backend) built with AI-assisted development
 
 ### Target Roles
-- **Primary:** AI Engineer (Ingeniero de Inteligencia Artificial)
-- **Also interested, always AI-related:** DevOps engineer with AI, cloud / AI deployment engineer (Azure)
+The candidate runs **two profiles** (decided 3 Dec 2026): every search and every application considers both.
+- **Profile 1 - AI Engineer (Ingeniero de Inteligencia Artificial), the ideal target.** Master CVs: `cv/main_example_es.tex` / `cv/main_example.tex`.
+- **Profile 2 - Software Engineer (Ingeniero de Software: backend, APIs, full stack), ideally with an AI / GenAI emphasis or AI-assisted development.** Master CVs: `cv/main_example_swe_es.tex` / `cv/main_example_swe.tex`. The same experience is presented as software engineering: APIs, backend, integrations, cloud and the development lifecycle, with AI as the multiplier.
+- **Also interested:** DevOps engineer with AI, cloud / AI deployment engineer (Azure)
 - **Level:** analyst / junior professional. Not internships, not apprenticeship programs (SENA apprentice, semilleros)
 
 ### Target Sectors
 - **Preferred:** companies focused 100% on software development; startups and modern tech companies
-- **Lower priority (not excluded):** banks and large non-software corporations - consider only for a genuinely good AI engineering role
+- **Lower priority (not excluded):** banks and large non-software corporations - consider only for a genuinely good AI or software engineering role
 
 ### Salary
 - Minimum target: above COP 3,000,000 per month. Use only for filtering; never write it in a CV or cover letter.
@@ -112,11 +116,11 @@ CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 
 ### Deal-breakers
 - Service desk / IT support roles (the candidate wants to move away from support work)
 - Internships, apprenticeship programs and semilleros
-- Roles not related to AI
+- Roles that are neither AI engineering nor software engineering (a plain software engineer / backend / full-stack role is IN scope since 3 Dec 2026)
 - (Work mode is not a deal-breaker: hybrid in Bogotá is preferred; fully remote and fully on-site are acceptable)
 
 ## Repo Structure
-- `cv/` - LaTeX CV variants. Master CVs: `cv/main_example.tex` (English) and `cv/main_example_es.tex` (Spanish); tailored CVs start from the master in the posting's language, and both masters must stay in sync (active template: `templates/cv/minimal-word`, the candidate's own minimalist style; `cv/preamble.tex` is shared)
+- `cv/` - LaTeX CV variants. Master CVs per profile and language: AI Engineer `cv/main_example.tex` (English) / `cv/main_example_es.tex` (Spanish); Software Engineer `cv/main_example_swe.tex` (English) / `cv/main_example_swe_es.tex` (Spanish). Tailored CVs start from the master of the posting's profile (AI role -> AI master; software / backend / full-stack role -> software master) in the posting's language. Keep the four masters in sync on facts (active template: `templates/cv/minimal-word`, the candidate's own minimalist style; `cv/preamble.tex` is shared)
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
 - `.agents/skills/` - Job portal CLIs copied in from community-portals (none shipped)
@@ -124,7 +128,7 @@ CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)
 2. **Always evaluate fit first**: skills match, experience match, behavioral/culture match. With `/apply`, present this assessment to the user before proceeding. With `/postular`, the assessment is presented in the final report instead, and the run stops to ask only when the score is below `fit_threshold` (`pipeline.config.json`, default 65) or the posting is flagged.
-3. If good fit (and no deal-breaker: support/service desk, internships, non-AI roles): create targeted CV (`cv/main_<company>_<role>.tex`) and cover letter (`cover_letters/cover_<company>_<role>.tex`)
+3. Decide the profile: AI Engineer posting -> AI master; software engineer / backend / full-stack posting -> Software Engineer master. If good fit (and no deal-breaker: support/service desk, internships, roles that are neither AI nor software engineering): create targeted CV (`cv/main_<company>_<role>.tex`) and cover letter (`cover_letters/cover_<company>_<role>.tex`)
 4. **Verify both documents** (see Verification Checklist below)
 5. Prepare interview talking points based on the role requirements and your strengths
 

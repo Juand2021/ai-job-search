@@ -78,7 +78,8 @@ How well do the required/preferred skills align with the candidate's capabilitie
 **Strong match areas:** RAG, LangGraph / graph-based agents, vector databases and indexing, AI coding agents (Claude Code - strongest, Cursor, Google Antigravity), MCP servers (integrating and building), subagents, AI automations and integrations, Python
 **Moderate match areas:** TypeScript, Node.js, Electron, Supabase, Firestore, SQL, Pandas, Scikit-learn / ML fundamentals, Java, Kotlin, C#, JavaScript, Git, Scrum
 **Software engineering (Profile 2, stated by the candidate 3 Dec 2026):** API development, backend solutions, Python and TypeScript (expert), Angular, Java, deployments on AWS and Kubernetes, cloud tools, DNS, traffic layer, software development lifecycle, AI-assisted engineering practices, data analysis. Count them as matches; the job or project where AWS / Kubernetes / Angular were used is still PENDIENTE, so they score as moderate (skills, not documented production experience).
-**Weak match areas:** GCP, Docker as a standalone claim, CI/CD pipelines, deep learning frameworks (PyTorch/TensorFlow), production MLOps - not confirmed. Treat as honest gaps, never claim them.
+**Stated by the candidate 9 Dec 2026:** React (advanced), Docker, CI/CD (continuous delivery implementations). Count them as matches at moderate weight (skills, job or project still PENDIENTE).
+**Weak match areas:** GCP, deep learning frameworks (PyTorch/TensorFlow), production MLOps - not confirmed. Treat as honest gaps, never claim them.
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.

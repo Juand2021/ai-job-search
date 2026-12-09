@@ -92,7 +92,8 @@ Bogotá, Colombia
 ### Software Engineering (stated by the candidate, 3 Dec 2026)
 His own words in the /postular thread, 3 Dec 2026: he can develop APIs and build backend solutions; applies AI tools at every step to multiply good engineering practices and efficiency; does sound data analysis; masters the fundamentals of infrastructure and backend application development; expert knowledge of Python and TypeScript; has worked with Angular, Java and deployments on AWS and Kubernetes; handles cloud tools, DNS, the traffic layer and the software development lifecycle.
 - Use these in the profile statement and the skills section of any CV.
-- PENDIENTE: in which job or project he used Angular, AWS, Kubernetes, DNS and the traffic layer. Until he says, never write them as a bullet of Periferia or SOE 360, and never invent a project for them.
+- Stated by the candidate, 9 Dec 2026 (/postular Jelou thread): advanced knowledge of React; knows Docker; has implemented continuous delivery with CI/CD. Use in the profile statement and skills section.
+- PENDIENTE: in which job or project he used Angular, React, Docker, CI/CD, AWS, Kubernetes, DNS and the traffic layer. Until he says, never write them as a bullet of Periferia or SOE 360, and never invent a project for them.
 
 ## Target Profiles (decided 3 Dec 2026)
 1. **AI Engineer** - the ideal target. Masters: `cv/main_example_es.tex`, `cv/main_example.tex`.

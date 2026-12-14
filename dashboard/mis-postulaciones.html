@@ -740,7 +740,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
       el("span", { class: "tone", "aria-hidden": "true" }),
       el("div", { class: "who" }, el("span", { class: "ro" }, it.role || "Cargo sin nombre"), el("span", { class: "co" }, it.company || "Empresa sin nombre"), meta),
       resp,
-      el("div", { class: "hacts" }, link, tick, a ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle") : null));
+      el("div", { class: "hacts" }, link, tick, a ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle") : null, ...vacButtons(it)));
   }
 
   function renderHist() {
@@ -836,12 +836,54 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   // ---------------- Administrar postulaciones (crear, editar, eliminar) ----------------
   // sync/borradas.ids {doc_id: ts}: applications deleted here, so /sincronizar removes them from each
   // computer's tracker instead of uploading them again.
-  let borradas = {};
-  async function tomb(id) { borradas = { ...borradas, [id]: isoNow() }; await db.doc("sync/borradas").set({ ids: borradas }); }
+  // sync/borradas.vacantes {id: ts}: vacancies deleted from "Por aplicar", so a new search never brings them back.
+  let borradas = {}, borradasVac = {};
+  const saveBorradas = () => db.doc("sync/borradas").set({ ids: borradas, vacantes: borradasVac });
+  async function tomb(id) { borradas = { ...borradas, [id]: isoNow() }; await saveBorradas(); }
   async function untomb(id) {
     if (!(id in borradas)) return;
     const rest = { ...borradas }; delete rest[id]; borradas = rest;
-    await db.doc("sync/borradas").set({ ids: rest });
+    await saveBorradas();
+  }
+
+  // Vacancies he will not apply to: mark "No me postulé" (kept, out of "Por aplicar") or delete for good.
+  async function setSkip(it, on, btn) {
+    if (!db || !it.v) return;
+    if (btn) btn.disabled = true;
+    const ref = db.doc("vacantes/" + it.id), prev = { estado: str(it.v.estado) || "sin aplicar", estado_fecha: str(it.v.estado_fecha) };
+    try {
+      await ref.update({ estado: on ? "no_postule" : "sin aplicar", estado_fecha: isoNow().slice(0, 10) });
+      toast(`${it.company}: ${on ? "marcada como «No me postulé»" : "de vuelta en «Por aplicar»"}`, { label: "Deshacer", run: async () => {
+        try { await ref.update(prev); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
+    } catch (err) { toast(errText(err)); if (btn) btn.disabled = false; }
+  }
+  async function removeVac(it, btn) {
+    if (!db || !it.v) return;
+    if (btn) btn.disabled = true;
+    const ref = db.doc("vacantes/" + it.id), backup = { ...it.v };
+    try {
+      await ref.delete();
+      borradasVac = { ...borradasVac, [it.id]: isoNow() };
+      try { await saveBorradas(); } catch {}
+      toast(`${it.company}: vacante eliminada`, { label: "Deshacer", run: async () => {
+        try { await ref.set(backup); const r = { ...borradasVac }; delete r[it.id]; borradasVac = r; await saveBorradas(); toast("Vacante restaurada"); }
+        catch (err) { toast(errText(err)); } } });
+    } catch (err) { toast(errText(err)); if (btn) btn.disabled = false; }
+  }
+  function vacButtons(it) {
+    if (!it.v || it.applied) return [];
+    const skip = el("button", { class: "ghost", type: "button", disabled: !db,
+      title: it.skipped ? "Volver a ponerla en «Por aplicar»" : "Sacarla de «Por aplicar» sin borrarla",
+      on: { click: ev => setSkip(it, !it.skipped, ev.currentTarget) } }, it.skipped ? "Volver a por aplicar" : "No me postulé");
+    const del = el("button", { class: "ghost danger", type: "button", disabled: !db, on: { click: () => {
+      const box = del.closest(".hacts");
+      box.replaceChildren(el("div", { class: "confirm", role: "alert" },
+        el("span", {}, `¿Eliminar del todo la vacante ${it.role} en ${it.company}? Desaparece del historial y las próximas búsquedas no la vuelven a traer.`),
+        el("div", { class: "btns" },
+          el("button", { class: "ghost danger solid", type: "button", on: { click: ev => removeVac(it, ev.currentTarget) } }, "Sí, eliminar"),
+          el("button", { class: "ghost", type: "button", on: { click: () => renderHist() } }, "Cancelar"))));
+    } } }, "Eliminar");
+    return [skip, del];
   }
 
   function adminBox(a) {
@@ -991,7 +1033,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     unsubs.push(db.collection("vacantes").onSnapshot(snap => { vacs = snap.docs.map(s => ({ id: s.id, d: s.data() || {} })); renderHist(); }, () => {}));
     unsubs.push(db.doc("sync/gmail").onSnapshot(snap => { gmailSync = snap.exists ? snap.data() : null; renderGmailInfo(); renderNews(); }, () => {}));
     unsubs.push(db.doc("sync/ui").onSnapshot(snap => { uiState = snap.exists ? snap.data() : null; renderNews(); }, () => {}));
-    unsubs.push(db.doc("sync/borradas").onSnapshot(snap => { const ids = snap.exists ? snap.data()?.ids : null; borradas = ids && typeof ids === "object" ? { ...ids } : {}; }, () => {}));
+    unsubs.push(db.doc("sync/borradas").onSnapshot(snap => { const ids = snap.exists ? snap.data()?.ids : null; borradas = ids && typeof ids === "object" ? { ...ids } : {};
+      const vs = snap.exists ? snap.data()?.vacantes : null; borradasVac = vs && typeof vs === "object" ? { ...vs } : {}; }, () => {}));
   }
 
   (async () => {

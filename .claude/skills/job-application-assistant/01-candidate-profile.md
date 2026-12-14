@@ -100,6 +100,10 @@ His own words in the /postular thread, 3 Dec 2026: he can develop APIs and build
   - He has put several machine-learning and LLM models into production; the Microsoft AI & ML Engineering certificate work was about taking ML and LLM models to production. He used Azure tools to deploy ML/LLM models and Azure (Azure ML) endpoints. Where the production models ran outside the certificate is not specified: word it as a skill or tied to the certificate, not as a Periferia bullet.
   - Bash and automation scripts: used at several points (skill).
   - Go: understands how to use it (basic level; write "Go (básico)" / "Go (basic)").
+- Stated by the candidate, 14 Dec 2026 (same thread, second message):
+  - **In Perxia and in the AI agents he built at Periferia:** model deployments with versioning and progressive rollouts, so updates shipped without service interruption; rollbacks; troubleshooting of the deployed models. These may go in Periferia / Perxia bullets.
+  - **Model performance monitoring:** analysed the performance of each model and built interactive dashboards showing response time, resource utilisation and operational status.
+  - **Certificate work (Microsoft AI & ML Engineering):** developed machine-learning models and took trained / fine-tuned models into production services. Word fine-tuning as part of the certificate, not of Periferia.
 - PENDIENTE: in which job or project he used Angular, React, CI/CD, AWS, DNS and the traffic layer. Until he says, never write them as a bullet of Periferia or SOE 360, and never invent a project for them.
 
 ## Target Profiles (decided 3 Dec 2026)

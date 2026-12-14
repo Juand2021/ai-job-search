@@ -92,7 +92,19 @@ Bogotá, Colombia
 ### Software Engineering (stated by the candidate, 3 Dec 2026)
 His own words in the /postular thread, 3 Dec 2026: he can develop APIs and build backend solutions; applies AI tools at every step to multiply good engineering practices and efficiency; does sound data analysis; masters the fundamentals of infrastructure and backend application development; expert knowledge of Python and TypeScript; has worked with Angular, Java and deployments on AWS and Kubernetes; handles cloud tools, DNS, the traffic layer and the software development lifecycle.
 - Use these in the profile statement and the skills section of any CV.
-- PENDIENTE: in which job or project he used Angular, AWS, Kubernetes, DNS and the traffic layer. Until he says, never write them as a bullet of Periferia or SOE 360, and never invent a project for them.
+- Stated by the candidate, 9 Dec 2026 (/postular Jelou thread): advanced knowledge of React; knows Docker; has implemented continuous delivery with CI/CD. Use in the profile statement and skills section.
+- Stated by the candidate, 13 Dec 2026 (his own master prompt): Playwright, Power BI, Power Automate, ASP.NET, PowerShell, Jira, AS400, Next.js, video-game development. Skills only (job or project PENDIENTE).
+- Stated by the candidate, 14 Dec 2026 (/postular Mercado Libre thread):
+  - **Kubernetes and Docker were used at Periferia IT Group, mainly in the Perxia project.** These may now go in Periferia / Perxia bullets.
+  - He did performance optimizations in the projects he handled across Periferia IT Group (no figure: never claim one).
+  - He has put several machine-learning and LLM models into production; the Microsoft AI & ML Engineering certificate work was about taking ML and LLM models to production. He used Azure tools to deploy ML/LLM models and Azure (Azure ML) endpoints. Where the production models ran outside the certificate is not specified: word it as a skill or tied to the certificate, not as a Periferia bullet.
+  - Bash and automation scripts: used at several points (skill).
+  - Go: understands how to use it (basic level; write "Go (básico)" / "Go (basic)").
+- Stated by the candidate, 14 Dec 2026 (same thread, second message):
+  - **In Perxia and in the AI agents he built at Periferia:** model deployments with versioning and progressive rollouts, so updates shipped without service interruption; rollbacks; troubleshooting of the deployed models. These may go in Periferia / Perxia bullets.
+  - **Model performance monitoring:** analysed the performance of each model and built interactive dashboards showing response time, resource utilisation and operational status.
+  - **Certificate work (Microsoft AI & ML Engineering):** developed machine-learning models and took trained / fine-tuned models into production services. Word fine-tuning as part of the certificate, not of Periferia.
+- PENDIENTE: in which job or project he used Angular, React, CI/CD, AWS, DNS and the traffic layer. Until he says, never write them as a bullet of Periferia or SOE 360, and never invent a project for them.
 
 ## Target Profiles (decided 3 Dec 2026)
 1. **AI Engineer** - the ideal target. Masters: `cv/main_example_es.tex`, `cv/main_example.tex`.

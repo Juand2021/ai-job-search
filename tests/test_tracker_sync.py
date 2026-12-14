@@ -332,3 +332,28 @@ def test_round_trip_converges(tmp_path):
     r2 = merge(ts.export_docs(tracker, apps, "pc-casa"), r1["push"] or remote)
     assert r2["pull"] == {}
     assert "Ingeniería SAS,,Dev,,,interview,,80,a - b" in tracker.read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------------ dashboard deletions (tombstones)
+
+def test_merge_drops_local_doc_deleted_on_dashboard():
+    local = {"acme_dev": doc(), "beta_qa": doc("Beta", "QA")}
+    remote = {"beta_qa": doc("Beta", "QA")}
+    r = ts.merge_docs(local, remote, deleted={"acme_dev": NEW}, now=NEW)
+    assert r["delete_local"] == ["acme_dev"]
+    assert "acme_dev" not in r["merged"] and "acme_dev" not in r["push"]
+
+
+def test_merge_tombstone_loses_to_a_recreated_remote_doc():
+    r = ts.merge_docs({"acme_dev": doc()}, {"acme_dev": doc()}, deleted={"acme_dev": OLD}, now=NEW)
+    assert r["delete_local"] == [] and "acme_dev" in r["merged"]
+
+
+def test_apply_removes_deleted_rows_and_keeps_the_rest(tmp_path):
+    tracker = write_tracker(tmp_path, "2026-11-01,Acme,,Dev,,,applied,,,,,,,", "2026-11-02,Beta,,QA,,,applied,,,,,,,")
+    out = {"merged": {}, "push": {}, "pull": {}, "delete_local": ["acme_dev"]}
+    s = ts.apply_docs(out, tracker, tmp_path / "a")
+    assert s["deleted"] == ["acme_dev"]
+    text = tracker.read_text(encoding="utf-8")
+    assert "Acme" not in text and "Beta" in text
+    assert ts.apply_docs(out, tracker, tmp_path / "a")["deleted"] == []

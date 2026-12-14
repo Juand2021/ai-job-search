@@ -432,9 +432,12 @@ def valid_version(value):
 
 def merge_docs(local_raw: dict, remote_raw: dict, versions: dict | None = None,
                device: str | None = None, now: str | None = None,
-               cv_urls: dict | None = None, repo: Path = ROOT) -> dict:
+               cv_urls: dict | None = None, repo: Path = ROOT,
+               deleted: dict | None = None) -> dict:
     if not isinstance(local_raw, dict) or not isinstance(remote_raw, dict):
         raise SyncError("local and remote must both be JSON objects {doc_id: doc}")
+    if deleted is not None and not isinstance(deleted, dict):
+        raise SyncError("--deleted must be a JSON object {doc_id: deletion timestamp}")
     warnings: list[str] = []
     conflicts: dict = {}
     local = {k: norm_doc(k, v, warnings, "local") for k, v in local_raw.items()}
@@ -450,6 +453,14 @@ def merge_docs(local_raw: dict, remote_raw: dict, versions: dict | None = None,
     for doc_id, doc in local.items():
         if doc_folder(doc) != doc_id:
             raise SyncError(f"local doc {doc_id!r}: company/role do not match the doc id")
+
+    # Tombstones (sync/borradas.ids): a doc the user deleted from the dashboard is gone
+    # remotely; drop its local copy instead of pushing it back. A doc that exists
+    # remotely again was re-created after the deletion, so it wins over the tombstone.
+    delete_local = sorted(d for d in (deleted or {}) if d in local and d not in remote)
+    for doc_id in delete_local:
+        del local[doc_id]
+        local_raw = {k: v for k, v in local_raw.items() if k != doc_id}
 
     merged: dict = {}
     for doc_id in sorted(set(local) | set(remote)):
@@ -500,7 +511,8 @@ def merge_docs(local_raw: dict, remote_raw: dict, versions: dict | None = None,
 
     return {"merged": merged, "push": push, "pull": pull,
             "versions": {k: remote_versions.get(k) for k in push if k in remote},
-            "conflicts": conflicts, "warnings": warnings, "cv_uploads": uploads}
+            "conflicts": conflicts, "warnings": warnings, "cv_uploads": uploads,
+            "delete_local": delete_local}
 
 
 def push_writes(result: dict, out_dir: Path | None) -> list[list[dict]]:
@@ -560,10 +572,13 @@ def parse_date(value: str):
 
 
 def apply_docs(docs_raw, tracker_path: Path, apps: Path) -> dict:
+    deletes = set()
+    if isinstance(docs_raw, dict) and "push" in docs_raw and isinstance(docs_raw.get("delete_local"), list):
+        deletes = {d for d in docs_raw["delete_local"] if isinstance(d, str)}
     docs = validate_apply_docs(docs_raw)
     tracker = Tracker(tracker_path)
     summary = {"updated": [], "appended": [], "kept_final": [], "unchanged": [],
-               "events_added": 0, "warnings": [], "backup": None}
+               "deleted": [], "events_added": 0, "warnings": [], "backup": None}
     # /apply Step 6b: a legacy 13-column header gains `,deadline` (written only
     # together with a row change, so a no-op apply never touches the file).
     header_changed = tracker.exists and "deadline" not in tracker.header
@@ -571,6 +586,15 @@ def apply_docs(docs_raw, tracker_path: Path, apps: Path) -> dict:
         tracker.header.append("deadline")
     new_rows: list[str] = []
     changed = False
+
+    # Applications the user deleted from the dashboard: drop every tracker row of
+    # that folder. Its events.jsonl stays on disk (export reads rows, not folders).
+    if deletes:
+        drop = {i for i, _, rid in tracker.data_rows() if rid in deletes}
+        if drop:
+            summary["deleted"] = sorted({rid for i, _, rid in tracker.data_rows() if i in drop})
+            tracker.rows = [r for i, r in enumerate(tracker.rows) if i not in drop]
+            changed = True
 
     for doc_id in sorted(docs):
         doc = docs[doc_id]
@@ -702,6 +726,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--remote", type=Path, required=True)
     p.add_argument("--versions", type=Path)
     p.add_argument("--cv-urls", type=Path)
+    p.add_argument("--deleted", type=Path, help="JSON {doc_id: ts}: the dashboard's sync/borradas ids")
     p.add_argument("--device")
     p.add_argument("--now")
     p.add_argument("--out", type=Path)
@@ -725,11 +750,12 @@ def main(argv: list[str] | None = None) -> int:
                 raise SyncError("--now must be ISO 8601 with an offset")
             versions = load_json(args.versions) if args.versions else None
             cv_urls = load_json(args.cv_urls) if args.cv_urls else None
+            deleted = load_json(args.deleted) if args.deleted else None
             for name, value in (("versions", versions), ("cv-urls", cv_urls)):
                 if value is not None and not isinstance(value, dict):
                     raise SyncError(f"--{name} must be a JSON object keyed by doc id")
             result = merge_docs(load_json(args.local), load_remote(args.remote), versions,
-                                args.device or config_device(), args.now, cv_urls)
+                                args.device or config_device(), args.now, cv_urls, deleted=deleted)
             result["push_writes"] = push_writes(result, args.out_dir)
             if args.out_dir is not None:
                 push_dir = args.out_dir / "push"

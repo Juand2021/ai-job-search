@@ -1,4 +1,5 @@
 <title>Mis postulaciones</title>
+<meta name="claude:search" content="Panel privado para seguir postulaciones de empleo: novedades de las empresas arriba (rechazos, hoja de vida vista, entrevistas), historial de vacantes y embudo de seguimiento. Permite crear, editar y eliminar postulaciones como un panel de administrador. Estilo vidrio claro u oscuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -218,6 +219,38 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   .hrow .resp, .hrow .hacts { grid-column: 2; }
   .hacts { justify-content: start; }
 }
+
+/* Novedades: the latest replies the Gmail task found (rejections, interviews, CV seen...), newest first. */
+.news { padding: 16px 18px; display: grid; gap: 12px; }
+.news-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.news-head h2 { margin: 0; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 700; color: #fff; background: var(--coral); border-radius: 999px; padding: 2px 10px; }
+.news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nitem { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--tone-soft); }
+.nitem .ndot { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+.nitem.unread .ndot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 28%, transparent); }
+.nitem .nt { display: grid; gap: 1px; min-width: 0; }
+.nitem .nk { font-weight: 600; font-size: 13px; color: var(--tone); }
+.nitem .nw { font-weight: 600; overflow-wrap: anywhere; }
+.nitem .nd { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.nitem .na { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: end; font-size: 13px; }
+.nitem .na a { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+.nempty { color: var(--muted); font-size: 13.5px; padding: 6px 2px; }
+@media (max-width: 640px) { .nitem { grid-template-columns: 10px minmax(0, 1fr); } .nitem .na { grid-column: 2; justify-content: start; } }
+
+/* Admin: create, edit and delete applications */
+.btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.primary { font: inherit; font-weight: 600; font-size: 13.5px; color: var(--bg-a); background: var(--ink); border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; }
+.primary:disabled, .ghost:disabled { opacity: .55; cursor: default; }
+.danger { color: var(--coral); border-color: color-mix(in srgb, var(--coral) 45%, transparent); }
+.danger.solid { color: #fff; background: var(--coral); border-color: transparent; font-weight: 600; }
+.confirm { padding: 12px 14px; border-radius: 14px; background: var(--coral-soft); display: grid; gap: 10px; font-size: 13.5px; }
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form textarea { min-height: 84px; resize: vertical; }
+.form .err { color: var(--coral); font-size: 13px; min-height: 1em; }
+@media (max-width: 480px) { .form .two { grid-template-columns: 1fr; } }
 </style>
 
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
@@ -229,6 +262,15 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     </div>
     <div class="status glass" id="st" role="status"><span class="dot"></span><span id="status">Conectando con tus datos…</span></div>
   </header>
+
+  <section class="news glass rise" id="news" aria-label="Novedades">
+    <div class="news-head">
+      <h2>Novedades de tus postulaciones <span class="badge" id="newsBadge" hidden></span></h2>
+      <div class="chips" id="newsChips"></div>
+    </div>
+    <ul class="news-list" id="newsList"></ul>
+    <div class="btns" id="newsFoot"></div>
+  </section>
 
   <nav class="views glass" role="tablist" aria-label="Vista">
     <button type="button" role="tab" id="tab-hist" aria-controls="view-hist">Historial de vacantes</button>
@@ -248,6 +290,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
         <option value="reply">Respuesta más reciente</option>
         <option value="company">Empresa (A-Z)</option>
       </select>
+      <button type="button" class="primary" data-new>+ Nueva postulación</button>
     </div>
     <div class="rows" id="hrows"></div>
   </section>
@@ -277,6 +320,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
         <option value="fit">Mayor encaje</option>
         <option value="company">Empresa (A-Z)</option>
       </select>
+      <button type="button" class="primary" data-new>+ Nueva postulación</button>
     </div>
     <div class="rows" id="rows"></div>
   </section>
@@ -466,7 +510,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
       el("span", { class: "tone", "aria-hidden": "true" }),
       el("div", { class: "who" }, el("span", { class: "co" }, str(a.d.company) || "Empresa sin nombre"), el("span", { class: "ro" }, str(a.d.role) || "Cargo sin nombre"), meta),
       el("div", { class: "acts" }, link, stageSelect(a, (etapa, sel) => move(a, etapa, sel)),
-        el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle")));
+        el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle"),
+        el("button", { class: "ghost", type: "button", disabled: !db, on: { click: () => openForm(a) } }, "Editar")));
   }
 
   function renderChips() {
@@ -476,6 +521,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   }
 
   function render() {
+    renderNews();
     renderHist();
     renderStats(); renderBars(); renderChips();
     const box = $("rows"); box.replaceChildren();
@@ -525,7 +571,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     } finally { if (sel) sel.disabled = false; }
   }
 
-  function closeSheet() { openId = null; document.querySelectorAll(".scrim,.sheet").forEach(n => n.remove()); }
+  let editing = false;
+  function closeSheet() { openId = null; editing = false; document.querySelectorAll(".scrim,.sheet").forEach(n => n.remove()); }
 
   function openSheet(id) {
     const keepScroll = document.querySelector(".sheet")?.scrollTop || 0;
@@ -558,6 +605,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
         el("button", { class: "ghost", type: "button", on: { click: closeSheet } }, "Cerrar")),
       info,
       el("div", { style: "display:grid;gap:8px" }, el("h3", {}, "Cambiar etapa"), stageSelect(a, (etapa, sel) => move(a, etapa, sel))),
+      adminBox(a),
       el("div", { style: "display:grid;gap:12px" }, el("h3", {}, "Historial"), tl));
     document.body.append(el("div", { class: "scrim", on: { click: closeSheet } }), sheet);
     sheet.scrollTop = keepScroll;
@@ -588,6 +636,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     const fit = typeof v?.fit === "number" ? v.fit : (a ? a.fit : null);
     return { id, v, a, company, role, url, fit, reply, replyTs: reply ? parseDate(reply.ts) : null,
       applied: !!a && a.etapa !== "borrador",
+      // vacantes.estado "no_postule": open vacancy he chose to skip; kept so searches never bring it back as new.
+      skipped: !(a && a.etapa !== "borrador") && str(v?.estado) === "no_postule",
       found: parseDate(v?.found_at) ?? (a ? parseDate(a.d.date) : null),
       text: [company, role, v?.modalidad, v?.fuente].map(str).join(" ").toLowerCase() };
   }
@@ -599,7 +649,8 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   }
   const HGROUPS = {
     todas: { name: "Todas", test: () => true },
-    por_aplicar: { name: "Por aplicar", test: it => !it.applied },
+    por_aplicar: { name: "Por aplicar", test: it => !it.applied && !it.skipped },
+    no_postule: { name: "No me postulé", test: it => it.skipped },
     aplicadas: { name: "Ya apliqué", test: it => it.applied },
     esperando: { name: "Esperando respuesta", test: it => it.applied && PENDING.has(it.a.etapa) },
     respuesta: { name: "Con respuesta", test: it => it.applied && (it.a.responded || !!it.reply) }
@@ -635,6 +686,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
           cover_letter_file: "", source: it.url, deadline: "", etapa: "enviada", origen: "historial",
           events: [{ ts, etapa: "enviada", status: "applied", fuente: "manual", detalle: "Marcada como aplicada desde el historial", ref: it.url }],
           updated_at: ts, updated_by: "dashboard" });
+        await untomb(id);
         toast(`${it.company}: marcada como aplicada`, { label: "Deshacer", run: async () => {
           try { await ref.delete(); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
       } else if (it.a) {
@@ -642,8 +694,9 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
         if (a.d.origen === "historial" && a.events.every(e => e.fuente === "manual")) {
           const backup = { ...a.d };
           await ref.delete();
+          await tomb(a.id);
           toast(`${it.company}: desmarcada`, { label: "Deshacer", run: async () => {
-            try { await ref.set(backup); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
+            try { await ref.set(backup); await untomb(a.id); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
         } else {
           await move(a, "borrador", null);
         }
@@ -661,7 +714,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     if (str(it.v?.modalidad)) meta.append(el("span", {}, str(it.v.modalidad)));
     if (str(it.v?.fuente)) meta.append(el("span", {}, str(it.v.fuente)));
 
-    const state = !a ? "Sin aplicar" : etapa === "borrador" ? "Hoja de vida lista, sin enviar" : LABEL[etapa];
+    const state = it.skipped ? "No me postulé" : !a ? "Sin aplicar" : etapa === "borrador" ? "Hoja de vida lista, sin enviar" : LABEL[etapa];
     const resp = el("div", { class: "resp" }, el("span", {}, el("span", { class: "pill" }, state)));
     if (it.reply) {
       const mail = safeUrl(it.reply.ref);
@@ -687,7 +740,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
       el("span", { class: "tone", "aria-hidden": "true" }),
       el("div", { class: "who" }, el("span", { class: "ro" }, it.role || "Cargo sin nombre"), el("span", { class: "co" }, it.company || "Empresa sin nombre"), meta),
       resp,
-      el("div", { class: "hacts" }, link, tick, a ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle") : null));
+      el("div", { class: "hacts" }, link, tick, a ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Detalle") : null, ...vacButtons(it)));
   }
 
   function renderHist() {
@@ -713,6 +766,238 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
     list.forEach(it => box.append(hrow(it)));
   }
 
+  // ---------------- Novedades (Gmail) ----------------
+  // Built from the "gmail" events the scheduled task writes on each application, plus
+  // sync/gmail.noticias_sin_emparejar (replies it could not tie to one application).
+  // sync/ui.vistas keeps the keys already marked as read, so the badge is the same on every device.
+  const NEWS_KIND = {
+    rechazado: ["Te rechazaron", "coral"], oferta: ["¡Oferta!", "good"], prueba_tecnica: ["Prueba técnica", "violet"],
+    entrevista_rrhh: ["Entrevista", "violet"], entrevista_tecnica: ["Entrevista técnica", "violet"], entrevista_final: ["Entrevista final", "violet"],
+    en_revision: ["Revisaron tu hoja de vida", "amber"], enviada: ["Postulación recibida", "slate"]
+  };
+  let uiState = null;
+  let newsMode = store.get("mp-news") === "todas" ? "todas" : "importantes";
+  let newsAll = false;
+  const newsKey = n => `${n.appId || "sin"}|${n.ts}|${n.etapa}`;
+  function newsItems() {
+    const out = [];
+    for (const a of apps) for (const e of a.events) if (e.fuente === "gmail")
+      out.push({ appId: a.id, company: str(a.d.company), role: str(a.d.role), ts: str(e.ts), t: parseDate(e.ts), etapa: e.etapa, detalle: str(e.detalle), ref: safeUrl(e.ref) });
+    const loose = Array.isArray(gmailSync?.noticias_sin_emparejar) ? gmailSync.noticias_sin_emparejar : [];
+    for (const n of loose) if (n && LABEL[n.etapa])
+      out.push({ appId: null, company: str(n.empresa) || "Sin emparejar", role: str(n.cargo), ts: str(n.ts), t: parseDate(n.ts), etapa: n.etapa, detalle: str(n.detalle), ref: safeUrl(n.ref) });
+    return out.sort((x, y) => (y.t || 0) - (x.t || 0));
+  }
+  function renderNews() {
+    const list = $("newsList"); if (!list) return;
+    const all = newsItems();
+    const seen = new Set(Array.isArray(uiState?.vistas) ? uiState.vistas : []);
+    const isNew = n => !seen.has(newsKey(n)) && n.t != null && Date.now() - n.t < 14 * DAY;
+    const important = all.filter(n => n.etapa !== "enviada");
+    const shown = newsMode === "todas" ? all : important;
+    const unread = important.filter(isNew).length;
+    const badge = $("newsBadge");
+    badge.hidden = !unread; badge.textContent = unread === 1 ? "1 nueva" : `${unread} nuevas`;
+    const chips = $("newsChips"); chips.replaceChildren();
+    for (const [mode, name, n] of [["importantes", "Importantes", important.length], ["todas", "Todas", all.length]])
+      chips.append(el("button", { class: "chip glass", type: "button", "aria-pressed": String(newsMode === mode),
+        title: mode === "importantes" ? "Rechazos, hoja de vida vista, pruebas, entrevistas y ofertas" : "También las confirmaciones de recibido",
+        on: { click: () => { newsMode = mode; store.set("mp-news", mode); newsAll = false; renderNews(); } } }, name, el("em", {}, n)));
+    list.replaceChildren();
+    if (!shown.length) list.append(el("li", { class: "nempty" }, newsMode === "importantes"
+      ? "Todavía no hay respuestas de empresas más allá de las confirmaciones de recibido." : "Todavía no hay correos de empresas registrados."));
+    for (const n of shown.slice(0, newsAll ? 60 : 6)) {
+      const [kind, tone] = NEWS_KIND[n.etapa] || [LABEL[n.etapa], "slate"];
+      const fresh = isNew(n);
+      list.append(el("li", { class: "nitem" + (fresh ? " unread" : ""), style: `--tone:var(--${tone});--tone-soft:var(--${tone}-soft)` },
+        el("span", { class: "ndot", "aria-hidden": "true" }),
+        el("div", { class: "nt" }, el("span", { class: "nk" }, kind + (fresh ? " · nueva" : "")),
+          el("span", { class: "nw" }, n.company + (n.role ? " · " + n.role : "")),
+          el("span", { class: "nd" }, [n.t != null ? `${fmtDate(n.t)} (${ago(n.t)})` : "", n.detalle].filter(Boolean).join(" · "))),
+        el("div", { class: "na" }, n.ref ? el("a", { href: n.ref, target: "_blank", rel: "noopener noreferrer" }, "Ver correo ↗") : null,
+          n.appId ? el("button", { class: "ghost", type: "button", on: { click: () => openSheet(n.appId) } }, "Abrir") : null)));
+    }
+    const foot = $("newsFoot"); foot.replaceChildren();
+    if (shown.length > 6) foot.append(el("button", { class: "ghost", type: "button", on: { click: () => { newsAll = !newsAll; renderNews(); } } },
+      newsAll ? "Ver menos" : `Ver todas (${shown.length})`));
+    if (unread) foot.append(el("button", { class: "ghost", type: "button", disabled: !db, on: { click: () => markNewsRead(all) } }, "Marcar como leídas"));
+    const t = parseDate(gmailSync?.last_run);
+    if (t != null) foot.append(el("span", { class: "note" }, `Gmail revisado ${fmtDate(t)} a las ${new Date(t).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" })}; se revisa cada 2 horas, de 7:47 a. m. a 9:47 p. m.`));
+  }
+  async function markNewsRead(all) {
+    if (!db) return;
+    const keys = all.map(newsKey).slice(0, 500);
+    const prev = uiState;
+    uiState = { ...(uiState || {}), vistas: keys }; renderNews();
+    try { await db.doc("sync/ui").set({ vistas: keys, updated_at: isoNow() }); }
+    catch (err) { uiState = prev; renderNews(); toast(errText(err)); }
+  }
+
+  // ---------------- Administrar postulaciones (crear, editar, eliminar) ----------------
+  // sync/borradas.ids {doc_id: ts}: applications deleted here, so /sincronizar removes them from each
+  // computer's tracker instead of uploading them again.
+  // sync/borradas.vacantes {id: ts}: vacancies deleted from "Por aplicar", so a new search never brings them back.
+  let borradas = {}, borradasVac = {};
+  const saveBorradas = () => db.doc("sync/borradas").set({ ids: borradas, vacantes: borradasVac });
+  async function tomb(id) { borradas = { ...borradas, [id]: isoNow() }; await saveBorradas(); }
+  async function untomb(id) {
+    if (!(id in borradas)) return;
+    const rest = { ...borradas }; delete rest[id]; borradas = rest;
+    await saveBorradas();
+  }
+
+  // Vacancies he will not apply to: mark "No me postulé" (kept, out of "Por aplicar") or delete for good.
+  async function setSkip(it, on, btn) {
+    if (!db || !it.v) return;
+    if (btn) btn.disabled = true;
+    const ref = db.doc("vacantes/" + it.id), prev = { estado: str(it.v.estado) || "sin aplicar", estado_fecha: str(it.v.estado_fecha) };
+    try {
+      await ref.update({ estado: on ? "no_postule" : "sin aplicar", estado_fecha: isoNow().slice(0, 10) });
+      toast(`${it.company}: ${on ? "marcada como «No me postulé»" : "de vuelta en «Por aplicar»"}`, { label: "Deshacer", run: async () => {
+        try { await ref.update(prev); toast("Cambio deshecho"); } catch (err) { toast(errText(err)); } } });
+    } catch (err) { toast(errText(err)); if (btn) btn.disabled = false; }
+  }
+  async function removeVac(it, btn) {
+    if (!db || !it.v) return;
+    if (btn) btn.disabled = true;
+    const ref = db.doc("vacantes/" + it.id), backup = { ...it.v };
+    try {
+      await ref.delete();
+      borradasVac = { ...borradasVac, [it.id]: isoNow() };
+      try { await saveBorradas(); } catch {}
+      toast(`${it.company}: vacante eliminada`, { label: "Deshacer", run: async () => {
+        try { await ref.set(backup); const r = { ...borradasVac }; delete r[it.id]; borradasVac = r; await saveBorradas(); toast("Vacante restaurada"); }
+        catch (err) { toast(errText(err)); } } });
+    } catch (err) { toast(errText(err)); if (btn) btn.disabled = false; }
+  }
+  function vacButtons(it) {
+    if (!it.v || it.applied) return [];
+    const skip = el("button", { class: "ghost", type: "button", disabled: !db,
+      title: it.skipped ? "Volver a ponerla en «Por aplicar»" : "Sacarla de «Por aplicar» sin borrarla",
+      on: { click: ev => setSkip(it, !it.skipped, ev.currentTarget) } }, it.skipped ? "Volver a por aplicar" : "No me postulé");
+    const del = el("button", { class: "ghost danger", type: "button", disabled: !db, on: { click: () => {
+      const box = del.closest(".hacts");
+      box.replaceChildren(el("div", { class: "confirm", role: "alert" },
+        el("span", {}, `¿Eliminar del todo la vacante ${it.role} en ${it.company}? Desaparece del historial y las próximas búsquedas no la vuelven a traer.`),
+        el("div", { class: "btns" },
+          el("button", { class: "ghost danger solid", type: "button", on: { click: ev => removeVac(it, ev.currentTarget) } }, "Sí, eliminar"),
+          el("button", { class: "ghost", type: "button", on: { click: () => renderHist() } }, "Cancelar"))));
+    } } }, "Eliminar");
+    return [skip, del];
+  }
+
+  function adminBox(a) {
+    const box = el("div", { style: "display:grid;gap:8px" }, el("h3", {}, "Administrar"));
+    const btns = el("div", { class: "btns" },
+      el("button", { class: "ghost", type: "button", disabled: !db, on: { click: () => openForm(a) } }, "Editar datos"),
+      el("button", { class: "ghost danger", type: "button", disabled: !db, on: { click: () => {
+        btns.replaceWith(el("div", { class: "confirm", role: "alert" },
+          el("span", {}, `¿Eliminar la postulación a ${str(a.d.role) || "este cargo"} en ${str(a.d.company) || "esta empresa"}? Se borra del tablero con todo su historial y, en tu próxima /sincronizar, también del registro de cada computador. Si la vacante está en el historial, sigue ahí como «Sin aplicar».`),
+          el("div", { class: "btns" },
+            el("button", { class: "ghost danger solid", type: "button", on: { click: ev => removeApp(a, ev.currentTarget) } }, "Sí, eliminar"),
+            el("button", { class: "ghost", type: "button", on: { click: () => openSheet(a.id) } }, "Cancelar"))));
+      } } }, "Eliminar"));
+    box.append(btns);
+    return box;
+  }
+
+  async function removeApp(a, btn) {
+    if (!db) return;
+    if (btn) btn.disabled = true;
+    const backup = { ...a.d }, ref = db.doc("postulaciones/" + a.id), name = str(a.d.company) || "Postulación";
+    try {
+      await ref.delete();
+      closeSheet();
+      try { await tomb(a.id); } catch {}
+      toast(`${name}: eliminada`, { label: "Deshacer", run: async () => {
+        try { await ref.set(backup); await untomb(a.id); toast("Postulación restaurada"); } catch (err) { toast(errText(err)); } } });
+    } catch (err) { toast(errText(err)); if (btn) btn.disabled = false; }
+  }
+
+  const FORM = [
+    ["company", "Empresa *"], ["role", "Cargo *"], ["channel", "Canal o portal"], ["source", "Link de la vacante (https://…)"],
+    ["date", "Fecha de envío", "date"], ["fit_rating", "Encaje (0-100)", "number"], ["contact_person", "Contacto"],
+    ["deadline", "Fecha límite", "date"], ["sector", "Sector"], ["notes", "Notas", "textarea"]
+  ];
+  function openForm(a) {
+    if (!db) return;
+    closeSheet(); editing = true; openId = a ? a.id : null;
+    const d = a ? a.d : {};
+    const inputs = {};
+    const field = ([k, label, type]) => {
+      const v = k === "fit_rating" ? (a && a.fit != null ? String(a.fit) : "") : str(d[k]);
+      const input = type === "textarea" ? el("textarea", { class: "field", name: k }) : el("input", { class: "field", name: k, type: type || "text",
+        ...(type === "number" ? { min: "0", max: "100", step: "1" } : {}) });
+      input.value = type === "date" ? v.slice(0, 10) : v;
+      inputs[k] = input;
+      return el("label", {}, label, input);
+    };
+    const etapaSel = el("select", { class: "field", name: "etapa" });
+    for (const [k, label] of ETAPAS) { const o = el("option", { value: k }, label); if (k === (a ? a.etapa : "enviada")) o.selected = true; etapaSel.append(o); }
+    const err = el("p", { class: "err", role: "alert" });
+    const save = el("button", { class: "primary", type: "submit" }, a ? "Guardar cambios" : "Crear postulación");
+    const f = FORM.map(field);
+    const form = el("form", { class: "form", on: { submit: ev => { ev.preventDefault(); saveForm(a, inputs, etapaSel.value, err, save); } } },
+      f[0], f[1], el("div", { class: "two" }, f[2], el("label", {}, "Etapa", etapaSel)), f[3],
+      el("div", { class: "two" }, f[4], f[5]), el("div", { class: "two" }, f[6], f[7]), f[8], f[9],
+      a ? el("p", { class: "note" }, "Si cambias la empresa o el cargo, la postulación se guarda con el nuevo nombre y conserva todo su historial.") : null,
+      err, el("div", { class: "btns" }, save, el("button", { class: "ghost", type: "button", on: { click: () => a ? openSheet(a.id) : closeSheet() } }, "Cancelar")));
+    const sheet = el("aside", { class: "sheet glass", role: "dialog", "aria-modal": "true", "aria-label": a ? "Editar postulación" : "Nueva postulación" },
+      el("div", { class: "top" }, el("div", {}, el("h2", {}, a ? "Editar postulación" : "Nueva postulación"),
+        el("p", { class: "sub" }, a ? `${str(d.company)} · ${str(d.role)}` : "Para una vacante a la que aplicaste por tu cuenta.")),
+        el("button", { class: "ghost", type: "button", on: { click: closeSheet } }, "Cerrar")),
+      form);
+    document.body.append(el("div", { class: "scrim", on: { click: closeSheet } }), sheet);
+    inputs.company.focus();
+  }
+
+  async function saveForm(a, inputs, etapa, err, btn) {
+    const v = Object.fromEntries(Object.entries(inputs).map(([k, n]) => [k, n.value.trim()]));
+    err.textContent = "";
+    if (!v.company || !v.role) { err.textContent = "La empresa y el cargo son obligatorios."; return; }
+    if (v.source && !safeUrl(v.source)) { err.textContent = "El link debe empezar por https://"; return; }
+    const fit = v.fit_rating === "" ? null : Math.round(+v.fit_rating);
+    if (fit != null && !(fit >= 0 && fit <= 100)) { err.textContent = "El encaje va de 0 a 100."; return; }
+    // Same comma rule as /sincronizar: commas become " - " so the tracker CSV stays safe.
+    for (const k of ["company", "role", "channel", "contact_person", "sector", "notes"]) v[k] = v[k].replace(/\s*,\s*/g, " - ");
+    const id = folderName(v.company, v.role);
+    if (!id) { err.textContent = "Escribe la empresa y el cargo con letras o números."; return; }
+    if ((!a || id !== a.id) && apps.some(x => x.id === id)) { err.textContent = "Ya tienes una postulación con esa empresa y ese cargo."; return; }
+    const ts = isoNow();
+    const fields = { company: v.company, role: v.role, channel: v.channel, source: v.source, date: v.date || (a ? str(a.d.date) : ts.slice(0, 10)),
+      fit_rating: fit, contact_person: v.contact_person, deadline: v.deadline, sector: v.sector, notes: v.notes };
+    btn.disabled = true;
+    try {
+      if (!a) {
+        const ref = db.doc("postulaciones/" + id);
+        await ref.set({ ...fields, role_type: "", status: STATUS[etapa], cv_file: "", cover_letter_file: "", etapa, origen: "tablero",
+          events: [{ ts, etapa, status: STATUS[etapa], fuente: "manual", detalle: "Creada desde el tablero", ref: v.source }],
+          updated_at: ts, updated_by: "dashboard" });
+        await untomb(id);
+        closeSheet();
+        toast(`${v.company}: postulación creada`, { label: "Deshacer", run: async () => {
+          try { await ref.delete(); await tomb(id); toast("Cambio deshecho"); } catch (e) { toast(errText(e)); } } });
+        return;
+      }
+      const events = etapa === a.etapa ? a.events
+        : [...a.events, { ts, etapa, status: STATUS[etapa], fuente: "manual", detalle: "Cambio hecho desde el tablero", ref: "" }];
+      const data = { ...fields, events, etapa, status: STATUS[etapa], updated_at: ts, updated_by: "dashboard" };
+      const backup = { ...a.d };
+      if (id === a.id) {
+        await db.doc("postulaciones/" + id).update(data);
+        closeSheet(); openSheet(id);
+        toast("Cambios guardados", { label: "Deshacer", run: async () => {
+          try { await db.doc("postulaciones/" + id).set(backup); toast("Cambio deshecho"); } catch (e) { toast(errText(e)); } } });
+      } else {
+        await db.doc("postulaciones/" + id).set({ ...a.d, ...data });
+        await db.doc("postulaciones/" + a.id).delete();
+        await untomb(id); await tomb(a.id);
+        closeSheet(); openSheet(id);
+        toast("Cambios guardados con el nuevo nombre");
+      }
+    } catch (e) { err.textContent = errText(e); btn.disabled = false; }
+  }
+
   $("tab-hist").addEventListener("click", () => setView("hist"));
   $("tab-seg").addEventListener("click", () => setView("seg"));
   $("hq").addEventListener("input", renderHist);
@@ -725,20 +1010,42 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   if (!GROUPS[filter]) filter = "todas";
   render();
 
-  (async () => {
+  document.querySelectorAll("[data-new]").forEach(b => b.addEventListener("click", () => openForm(null)));
+
+  // Live data: each collection is a live subscription. Every 5 minutes (and whenever the tab comes back
+  // into view) the subscriptions are opened again, so a dropped connection never leaves the board stale;
+  // every minute the page re-renders so "hace 2 h" style times stay true.
+  const unsubs = [];
+  let timer = null;
+  function subscribe() {
+    if (!db) return;
     const status = $("status"), pill = $("st");
-    try { db = await window.claude?.use?.("db"); } catch { db = null; }
-    if (!db) { status.textContent = "Ábrelo con tu cuenta de Claude para ver tus datos"; pill.classList.add("warn"); return; }
-    const timer = setTimeout(() => { status.textContent = "Sin conexión todavía; los datos pueden estar desactualizados"; pill.classList.add("warn"); }, 10000);
-    db.collection("postulaciones").onSnapshot(snap => {
+    unsubs.splice(0).forEach(u => { try { if (typeof u === "function") u(); } catch {} });
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = "Sin conexión todavía; los datos pueden estar desactualizados"; pill.classList.add("warn"); }, 10000);
+    unsubs.push(db.collection("postulaciones").onSnapshot(snap => {
       if (!snap.fromCache) { clearTimeout(timer); pill.classList.remove("warn"); pill.classList.add("ok");
         status.textContent = "Al día · " + new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }); }
       apps = snap.docs.map(s => normalize(s.id, s.data() || {}));
       render();
-      if (openId) openSheet(openId);
-    }, err => { clearTimeout(timer); pill.classList.add("warn"); status.textContent = "No se pudieron leer tus datos (" + str(err && err.code) + ")"; });
-    db.collection("vacantes").onSnapshot(snap => { vacs = snap.docs.map(s => ({ id: s.id, d: s.data() || {} })); renderHist(); }, () => {});
-    db.doc("sync/gmail").onSnapshot(snap => { gmailSync = snap.exists ? snap.data() : null; renderGmailInfo(); }, () => {});
+      if (openId && !editing) openSheet(openId);
+    }, err => { clearTimeout(timer); pill.classList.add("warn"); status.textContent = "No se pudieron leer tus datos (" + str(err && err.code) + ")"; }));
+    unsubs.push(db.collection("vacantes").onSnapshot(snap => { vacs = snap.docs.map(s => ({ id: s.id, d: s.data() || {} })); renderHist(); }, () => {}));
+    unsubs.push(db.doc("sync/gmail").onSnapshot(snap => { gmailSync = snap.exists ? snap.data() : null; renderGmailInfo(); renderNews(); }, () => {}));
+    unsubs.push(db.doc("sync/ui").onSnapshot(snap => { uiState = snap.exists ? snap.data() : null; renderNews(); }, () => {}));
+    unsubs.push(db.doc("sync/borradas").onSnapshot(snap => { const ids = snap.exists ? snap.data()?.ids : null; borradas = ids && typeof ids === "object" ? { ...ids } : {};
+      const vs = snap.exists ? snap.data()?.vacantes : null; borradasVac = vs && typeof vs === "object" ? { ...vs } : {}; }, () => {}));
+  }
+
+  (async () => {
+    const status = $("status"), pill = $("st");
+    try { db = await window.claude?.use?.("db"); } catch { db = null; }
+    if (!db) { status.textContent = "Ábrelo con tu cuenta de Claude para ver tus datos"; pill.classList.add("warn"); return; }
+    render();
+    subscribe();
+    setInterval(subscribe, 5 * 60e3);
+    setInterval(() => { if (!editing) render(); }, 60e3);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") subscribe(); });
   })();
 })();
 </script>

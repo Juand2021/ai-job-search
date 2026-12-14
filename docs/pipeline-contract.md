@@ -138,7 +138,7 @@ computer; `/sincronizar` reconciles them with the artifact.
 3. Every other field = the side with the newer `updated_at`; an empty value
    never overwrites a non-empty one (absence is not a correction).
 4. A document present on only one side is copied to the other.
-5. Nothing is ever deleted by sync. Deleting an application is a manual act.
+5. Nothing is ever deleted by sync on its own. Deleting an application is a manual act: on the dashboard it removes the doc and records the id in `sync/borradas` (`ids: {doc_id: ts}`); the next `/sincronizar` on each computer passes that map to `merge --deleted`, which drops the local copy (`delete_local`) unless the doc exists remotely again.
 
 Stage changes made in the dashboard (the phone) are written as events with
 `fuente: "manual"`, so they merge like any other event.

@@ -12,7 +12,7 @@ The `site:` query templates in this file are the **WebSearch fallback** — for 
 
 ## Search Sites
 
-<!-- Configured 2026-11-24 for Juan Diego Chaves Guerrero (Bogotá, Colombia). No portal CLI is installed yet, so every query below runs through the WebSearch fallback. -->
+<!-- EJEMPLO: configurado para un perfil de Ingeniero de IA / Ingeniero de Software junior en Bogotá, Colombia. /setup lo reescribe con tus cargos, tu ciudad y tus portales. No portal CLI is installed, so every query below runs through the WebSearch fallback. -->
 
 Primary (Colombian job boards - none has a CLI yet; scaffold one with `/add-portal`):
 - **co.computrabajo.com** - Colombia's largest general job board

@@ -1,5 +1,5 @@
 ---
-framework_version: 1.4.9
+framework_version: 1.4.10
 ---
 
 # CV Templates and Tailoring Guide
@@ -80,7 +80,7 @@ A compile that stops on ``! LaTeX Error: File `<file>' not found`` (a `.sty` or 
     linkcolor=blue,
     filecolor=magenta,
     urlcolor=blue,
-    pdftitle={Juan Diego Chaves Guerrero - CV},
+    pdftitle={[YOUR_NAME] - CV},
     % Keep pdfpagemode=UseNone: this block runs after moderncv's own
     % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
     % value here would win and open every CV in fullscreen presentation mode.
@@ -90,13 +90,13 @@ A compile that stops on ``! LaTeX Error: File `<file>' not found`` (a `.sty` or 
 \usepackage{import}
 
 % Personal data
-\name{Juan Diego}{Chaves Guerrero}
+\name{[FIRST_NAME]}{[LAST_NAME]}
 % If you have no address to list, DELETE this whole line. \address{}{}{} fails
 % with "There's no line here to end" on every moderncv version.
-\address{Bogotá, Colombia}{}{}
-\phone[mobile]{+57 316 258 8234}
-\email{juand.chavesg@gmail.com}
-\extrainfo{\href{https://linkedin.com/in/Juan-Diego-Chaves-guerrero}{LinkedIn}, \href{https://github.com/Juand2021}{GitHub}}
+\address{[YOUR_ADDRESS]}{}{}
+\phone[mobile]{[YOUR_PHONE]}
+\email{[YOUR_EMAIL]}
+\extrainfo{\href{[YOUR_LINKEDIN_URL]}{LinkedIn}, \href{[YOUR_GITHUB_URL]}{GitHub}}
 
 \begin{document}
 \makecvtitle
@@ -158,22 +158,13 @@ When the role sits outside your home domain, **lead with the domain-transfer arg
 **Create 2-3 profile statement templates for your main role types:**
 
 <!-- SETUP: These are populated based on your background -->
-**For AI Engineer roles (primary target):**
-> AI Engineer focused on agentic development, RAG and AI automation, with AI solutions built for internal teams in the AI Tower at Periferia IT Group. Advanced Claude Code user; builds LangGraph agent workflows and connects agents to real systems through MCP. Systems Engineer (Universidad Jorge Tadeo Lozano) with three Microsoft AI/ML certifications.
+**For [YOUR_PRIMARY_ROLE_TYPE] roles:**
+> [YOUR_PROFILE_STATEMENT_TEMPLATE_1]
 
-**For DevOps / cloud roles with AI (Azure):**
-> AI Engineer with hands-on agentic development and AI automation experience (Claude Code, MCP, LangGraph, RAG; Python, TypeScript, Node.js, Supabase, Firestore) from the AI Tower at Periferia IT Group. Microsoft certifications in AI and machine learning, including Azure Machine Learning foundations. Looking to bring AI engineering into DevOps and cloud deployment.
+**For [YOUR_SECONDARY_ROLE_TYPE] roles:**
+> [YOUR_PROFILE_STATEMENT_TEMPLATE_2]
 
-**Spanish version, Ingeniero de IA:**
-> Ingeniero de IA enfocado en desarrollo agéntico, RAG y automatización con IA, con soluciones de IA creadas para equipos internos en la AI Tower de Periferia IT Group. Uso avanzado de Claude Code; construye flujos de agentes con LangGraph y conecta agentes a sistemas reales mediante MCP. Ingeniero de Sistemas (Universidad Jorge Tadeo Lozano) con tres certificaciones de Microsoft en IA y machine learning.
-
-**For Software Engineer roles (Profile 2, since 3 Dec 2026; masters `cv/main_example_swe.tex` / `cv/main_example_swe_es.tex`):**
-> Software Engineer focused on APIs and backend solutions, with AI-assisted development (Claude Code) as a multiplier of engineering good practices. Built internal software and AI integrations at Periferia IT Group (Python, TypeScript, Node.js, Supabase, MCP servers). Expert in Python and TypeScript; also Angular, Java, AWS and Kubernetes deployments.
-
-**Spanish version, Ingeniero de Software:**
-> Ingeniero de Software enfocado en APIs y soluciones backend, con desarrollo asistido por IA (Claude Code) para multiplicar las buenas prácticas de ingeniería. Software interno e integraciones de IA en Periferia IT Group (Python, TypeScript, Node.js, Supabase, servidores MCP).
-
-Never claim time savings or a metric for the Periferia automations until the candidate supplies one. "Systems Engineer" wording: see the open question in the thread (degree conferral is February 2027).
+<!-- Add a Spanish (or other language) version of each statement when the candidate applies in more than one language. Never claim a metric the candidate has not supplied. -->
 
 Statements labeled *[Used for: <company>_<role>]* were extracted from archived application drafts by `/setup` Path A. They are **phrasing references, never fact sources**: when drafting from one, every factual claim still comes from `01-candidate-profile.md` - a past tailored draft does not vouch for its own accuracy.
 

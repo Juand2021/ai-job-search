@@ -131,3 +131,7 @@ company_research/*.json
 
 # Pipeline settings (docs/pipeline-contract.md) - personal thresholds and preferences
 pipeline.config.json
+
+# Carpeta de datos personales (perfil, hojas maestras reales, frases privadas).
+# Nunca se sube: ver CLAUDE.md "Personal data" y tools/datos_personales.py.
+personal/

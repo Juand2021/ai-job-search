@@ -1,0 +1,11 @@
+{
+  "assets": {},
+  "db": {
+    "rules": [
+      { "path": "postulaciones", "read": "owner", "write": "owner" },
+      { "path": "vacantes", "read": "owner", "write": "owner" },
+      { "path": "sync", "read": "owner", "write": "owner" }
+    ]
+  },
+  "user": {}
+}

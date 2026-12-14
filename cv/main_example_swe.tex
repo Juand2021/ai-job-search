@@ -1,73 +1,64 @@
-%% Master CV - Juan Diego Chaves Guerrero
-%% PROFILE 2: SOFTWARE ENGINEER master (English). /apply and /postular start from this file for English
-%% software / backend / full-stack postings; Spanish twin: cv/main_example_swe_es.tex. Same facts as the AI masters.
+%% Master CV (ENGLISH, Software Engineer) - EJEMPLO FICTICIO (persona inventada; ningún dato es real)
 %% Template: minimal-word (templates/cv/minimal-word). One page, single column, ATS-safe.
-%% English master; /apply writes each tailored CV in the posting's language.
-%% CONFIDENTIAL: Perxia (Periferia IT Group) may be named, but never describe what the product does; only his part in it.
+%% /setup reemplaza este archivo con tus datos reales; tu copia queda en personal/ (gitignored)
+%% y tools/datos_personales.py evita que git la suba. Nunca subas tus datos aquí.
+%% English master of profile 2 (software, backend, full stack).
 %% Compile with: lualatex main_example_swe.tex (preamble.tex must be in the same folder)
 \input{preamble.tex}
 \ifpdftex\usepackage[T1]{fontenc}\fi % no-op under lualatex (this template needs fontspec)
-\hypersetup{pdftitle={Juan Diego Chaves Guerrero - CV}}
+\hypersetup{pdftitle={Valentina Ríos Cárdenas - CV}, pdflang={en-US}}
 \begin{document}
 
 \begin{center}
-{\large\bfseries\atsspaces Juan Diego Chaves Guerrero}\\[1pt]
-{\small +57 316 258 8234\ \ $|$\ \ juand.chavesg@gmail.com\ \ $|$\ \ \href{https://linkedin.com/in/Juan-Diego-Chaves-guerrero}{linkedin.com/in/Juan-Diego-Chaves-guerrero}\ \ $|$\ \ \href{https://github.com/Juand2021}{github.com/Juand2021}}\\
+{\large\bfseries\atsspaces Valentina Ríos Cárdenas}\\[1pt]
+{\small +57 300 000 0000\ \ $|$\ \ valentina.rios@example.com\ \ $|$\ \ \href{https://www.linkedin.com/in/ejemplo}{linkedin.com/in/ejemplo}\ \ $|$\ \ \href{https://github.com/ejemplo}{github.com/ejemplo}}\\
 {\small Bogotá, Colombia}\\[1pt]
-{\small\itshape\textcolor{meta}{Software Engineer\ \ $\cdot$\ \ AI-Assisted Development\ \ $\cdot$\ \ Systems Engineering}}
+{\small\itshape\textcolor{meta}{Software Engineer\ \ $\cdot$\ \ Systems Engineering}}
 \end{center}
 \vspace{-8pt}
 
 \section{Profile}
-Software Engineer focused on APIs and backend solutions, using AI at an advanced level (Claude Code) to multiply engineering good practices and development efficiency. At Periferia IT Group, analysed each team's requirements and built software solutions and AI integrations on Python, TypeScript, Node.js and Supabase. Expert in Python and TypeScript; has also worked with Angular, Java, AWS and Kubernetes deployments, DNS and the traffic layer. Systems Engineer (Universidad Jorge Tadeo Lozano), Microsoft-certified in AI \& ML Engineering.
+Junior Software Engineer focused on APIs and backend solutions, using AI-assisted development (Claude Code) to multiply good engineering practices. Integrates services, databases and AI agents into internal products. Systems Engineer with certifications in AI and machine learning, always learning what is new in the field.
 
-\section{Core Competencies}
-\skill{Backend \& APIs}{API and backend development, infrastructure fundamentals, system integrations, custom MCP servers}
-\skill{Languages}{Python (expert), TypeScript (expert), Java, Node.js, JavaScript, Angular, Electron, Kotlin, C\#}
-\skill{Cloud \& Infrastructure}{AWS, Kubernetes, Microsoft Azure (Azure DevOps, Azure Machine Learning, Azure OpenAI), DNS, traffic layer}
-\skill{Data}{Supabase, Google Firestore, SQL Server; data analysis with Pandas}
-\skill{AI-Assisted Development}{Claude Code (advanced), Cursor, Google Antigravity; RAG, LangGraph, Model Context Protocol (MCP)}
-\skill{Practices}{Software development lifecycle, Git / GitHub, Scrum / Kanban}
+\section{Core Skills}
+\skill{Backend and APIs}{REST APIs with Python (FastAPI) and Node.js, system integrations, automated testing}
+\skill{Agent Integration}{Model Context Protocol (MCP) servers, AI process automation, REST APIs}
+\skill{AI Coding Agents}{Claude Code (advanced), Cursor}
+\skill{Programming}{Python (advanced), TypeScript, Node.js, SQL}
+\skill{Data and ML}{PostgreSQL, Pandas, Scikit-learn, supervised learning}
+\skill{Cloud and Methods}{Docker, Git / GitHub, Scrum}
 
 \section{Work Experience}
-\entry{Periferia IT Group}{Bogotá, Colombia (hybrid)}{Jun 2026 - Dec 2026}{AI Engineering Intern -- AI Tower}
+\entry{Compañía Ejemplo S.A.S.}{Bogotá, Colombia (hybrid)}{Jan 2026 -- Dec 2026}{Junior Software Engineer (AI team)}
 \begin{itemize}
-  \item Analysed the requirements of the accounting, software and HR teams and built AI-powered software solutions for each, helping them implement them.
-  \item Built custom MCP servers and integrated agents with Supabase, databases and frontend/backend tools.
-  \item AI-assisted development with Claude Code, Cursor and Google Antigravity, orchestrating subagents and structured prompts.
-  \item Contributed to the development of Perxia, an internal AI project, building automations on top of it.
-  \item Stack: Python, TypeScript, Node.js, Electron desktop applications, Supabase, Google Firestore.
+  \item Built REST APIs in Python and Node.js for a RAG assistant used by the customer service team.
+  \item Built AI automations for finance and human resources and helped each team adopt them.
+  \item Agentic development with Claude Code: subagents, structured prompts and automated tests.
+  \item Connected agents to databases and internal tools through custom MCP servers.
 \end{itemize}
 
-\entry{Soluciones Empresariales 360° (SOE 360)}{Bogotá, Colombia}{2022 $\cdot$ 6 months}{IT Analyst}
+\entry{Tienda Ficticia Ltda.}{Bogotá, Colombia}{2024 $\cdot$ 6 months}{Data Analyst (internship)}
 \begin{itemize}
-  \item Early adopter of ChatGPT in its first months, using it to draft code and adjust IT solutions.
-  \item Failure analysis in information systems and incident resolution under ITIL practices, documenting recurring solutions.
+  \item Built sales dashboards in Python and SQL; cleaned and documented the sales team's data.
 \end{itemize}
 
 \section{Projects}
-\entry{Perxia -- AI Project for Periferia IT Group}{Company Project}{2026}{Model routers $\cdot$ MCP $\cdot$ RAG $\cdot$ LLM}
+\entry{RecetIA -- Recipe Recommender}{Personal Project}{2025}{Python $\cdot$ Streamlit $\cdot$ TF-IDF $\cdot$ Pandas}
 \begin{itemize}
-  \item Analysed how model routers work, built custom MCP services and implemented RAG.
+  \item Conversational recipe recommender based on available ingredients, answering in under 2 seconds.
 \end{itemize}
-\entry{Planorama -- Intelligent Event Recommender}{Personal Project}{2024}{Python $\cdot$ Streamlit $\cdot$ TF-IDF $\cdot$ Pandas $\cdot$ Folium}
+\entry{ClimaYa -- Rain Prediction}{Academic Project}{2024}{Python $\cdot$ Scikit-learn $\cdot$ Random Forest}
 \begin{itemize}
-  \item Event recommendation web app for Bogotá; relevant results in under 2 seconds and a geolocated map.
-\end{itemize}
-\entry{HeartAttackPrevention -- Cardiac Risk Predictor}{Personal Project}{2025}{Python $\cdot$ Scikit-learn $\cdot$ HTML $\cdot$ CSS}
-\begin{itemize}
-  \item Heart-attack risk prediction web app; 85.5\% accuracy. Winner of the Universidad Jorge Tadeo Lozano Engineering Fair.
+  \item Classification model on open weather data (82\,\% accuracy), presented at the university fair.
 \end{itemize}
 
 \section{Education}
-\entry{Universidad Jorge Tadeo Lozano}{Bogotá, Colombia}{2023 - 2026 $\cdot$ Completed}{B.Sc. Systems Engineering -- all coursework and internship completed; degree conferral February 2027}
-\entry{SENA -- Servicio Nacional de Aprendizaje}{Bogotá, Colombia}{Graduated 2023}{Technologist in IT Systems Analysis \& Development\ \ $\cdot$\ \ Software Programming Technician}
+\entry{Universidad Ejemplo}{Bogotá, Colombia}{2021 -- 2025}{B.Sc. Systems Engineering}
 
 \section{Certifications}
-\entry{Microsoft AI \& ML Engineering Professional Certificate}{Microsoft (Coursera)}{Nov 2026}{}
-{\small Courses: Foundations of AI and Machine Learning\ $\cdot$\ Microsoft Azure for AI and Machine Learning\ $\cdot$\ AI and Machine Learning Algorithms and Techniques\ $\cdot$\ Building Intelligent Troubleshooting Agents\ $\cdot$\ Advanced AI and Machine Learning Techniques and Capstone\par}
+\entry{AI and Machine Learning Certification (example)}{Example Provider}{2025}{}
 
-\section{Languages \& Awards}
-Spanish (native)\ \ $\cdot$\ \ English (B2)\ \ $\cdot$\ \ Winner, Universidad Jorge Tadeo Lozano Engineering Fair (2025)
+\section{Languages and Awards}
+Spanish (native)\ \ $\cdot$\ \ English (B2)\ \ $\cdot$\ \ First place, Universidad Ejemplo project fair (2024)
 
 \end{document}

@@ -2,6 +2,8 @@
   <img src="assets/readme/hero.svg" alt="AI Job Search. Pip the courier bird carries an application along a flight path to its destination. The job search that runs on your machine." width="100%">
 </p>
 
+> **Versión en español para Colombia (Buscador de Pala).** Esta copia agrega `/postular` (de la vacante a la hoja de vida en un paso, preguntándote tus habilidades antes de redactar, con meta de afinidad 90+), `/scrape-navegador` para portales colombianos, un tablero privado "Mis postulaciones" (`/tablero`) y la revisión automática de respuestas en Gmail. Empieza por **[docs/primeros-pasos.md](docs/primeros-pasos.md)**. Tus datos personales nunca se suben: viven en `personal/` (ver `tools/datos_personales.py`). Basado en [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) (licencia MIT).
+
 <p align="center">
   <a href="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml"><img src="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>
   &nbsp;

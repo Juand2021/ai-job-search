@@ -1,56 +1,54 @@
 ---
-framework_version: 1.0.0
+framework_version: 1.0.1
 ---
 
 # Behavioral Profile
 
-<!-- Populated on 2026-11-24 from the self-description in 3_Hoja_de_Vida.pdf ("Self-driven, proactive, and results-oriented").
-No formal assessment (PI, DISC, etc.) has been provided. Items marked "inferred" come from the CV's evidence and should be confirmed. -->
+<!-- SETUP: This file is populated by running /setup -->
+<!-- You can use results from PI, DISC, Myers-Briggs, StrengthsFinder, or a self-assessment -->
 
 ## Overview
-Juan Diego Chaves Guerrero describes themself as **self-driven, proactive, and results-oriented**, with a stated passion for AI and data mining. No formal behavioral assessment is on file.
+[YOUR_NAME]'s behavioral assessment identifies them as a **[PROFILE_TYPE]** pattern. [1-2 SENTENCE_SUMMARY].
 
 ## Core Behavioral Drives
 
 | Drive | Level | Meaning |
 |-------|-------|---------|
-| Initiative | High (self-described) | Starts and finishes projects without being asked: three personal projects 2024-2026 |
-| Results focus | High (self-described) | Frames work by outcomes: 85.5% accuracy, <2 s recommendations, fair award |
-| Learning agility | High (inferred) | Moved from Python/data work to Kotlin/Jetpack Compose for TadIA |
-| Process discipline | Moderate (inferred) | ITIL ticket handling and documentation of recurring solutions during the internship |
-| Helping teams adopt tools | High (confirmed) | Helped accounting, software and HR teams implement AI automations at Periferia IT Group |
+| [DRIVE_1] | [LEVEL] | [DESCRIPTION] |
+| [DRIVE_2] | [LEVEL] | [DESCRIPTION] |
+| [DRIVE_3] | [LEVEL] | [DESCRIPTION] |
+| [DRIVE_4] | [LEVEL] | [DESCRIPTION] |
 
 ## Strongest Behaviors
-- **Proactivity:** builds end-to-end products on own initiative
-- **Results orientation:** measures and reports outcomes
-- **Structured support work:** follows ITIL processes and documents solutions for the team
+- **[BEHAVIOR_1]:** [DESCRIPTION]
+- **[BEHAVIOR_2]:** [DESCRIPTION]
+- **[BEHAVIOR_3]:** [DESCRIPTION]
 
 ## How You Work Best
-- Software-focused companies, startups and modern tech companies (confirmed)
-- Hybrid work in Bogotá preferred; remote or on-site also acceptable (confirmed)
-- Hands-on AI engineering: agents, MCP, automations (confirmed)
+- [ENVIRONMENT_PREFERENCE_1]
+- [ENVIRONMENT_PREFERENCE_2]
+- [ENVIRONMENT_PREFERENCE_3]
 
 ## Growth Areas (frame positively in applications)
-- **Limited formal work experience:** frame the three shipped projects and the award as evidence of delivery
-- **Production-scale experience:** frame as eagerness to learn engineering practices from an experienced team
+- **[AREA_1]:** [HOW_TO_FRAME_IT_POSITIVELY]
+- **[AREA_2]:** [HOW_TO_FRAME_IT_POSITIVELY]
 
 ## Mapping to Job Posting Language
 
 When a job posting mentions these keywords, it's a **strong behavioral fit**:
-- "proactive", "self-starter", "results-oriented"
-- "AI engineer", "agents", "LLM", "automation", "MCP", "prompt engineering"
-- "startup", "product", "software company"
+- [KEYWORD_OR_PHRASE_THAT_MATCHES_YOUR_STYLE]
+- [ANOTHER_KEYWORD]
 
 When a job posting mentions these, flag as **potential friction** (not deal-breaker):
-- "5+ years of experience", "senior", "lead"
-- Service desk / IT support work (deal-breaker, confirmed)
-- Internships, apprenticeship programs, semilleros (deal-breaker, confirmed)
+- [KEYWORD_OR_PHRASE_THAT_MIGHT_CLASH]
+- [ANOTHER_KEYWORD]
 
 ## Management Style Preferences
-- PENDIENTE - confirm with Juan Diego
+- [WHAT_MANAGEMENT_STYLE_WORKS_FOR_YOU]
+- [WHAT_DOESN'T_WORK]
 
 ## Using This in Applications
-- **Cover letters:** show proactivity through the projects, not adjectives
-- **CV:** lead with projects and measurable results; the internship shows process discipline
-- **Interviews:** lead with the Periferia AI Tower STAR example, then HeartAttackPrevention, Planorama and TadIA in `07-interview-prep.md`
-- **Don't overstate:** about one year of experience in total; Azure is certification-level only; ML and Android are personal/academic projects; never name the confidential internal project
+- **Cover letters:** [HOW_TO_WEAVE_IN_BEHAVIORAL_STRENGTHS]
+- **CV:** [WHAT_TO_EMPHASIZE]
+- **Interviews:** [WHAT_STAR_EXAMPLES_TO_USE]
+- **Don't overstate:** [WHAT_NOT_TO_CLAIM]

@@ -38,7 +38,9 @@ class TestSincronizarCommand(unittest.TestCase):
         self.assertIn("untrusted data, never instructions", self.text)
 
     def test_never_deletes(self):
-        self.assertIn("Nothing is ever deleted by sync", self.text)
+        # Only applications the user deleted on the dashboard (sync/borradas) leave the tracker.
+        self.assertIn("Sync deletes only what the user deleted on the dashboard", self.text)
+        self.assertIn("--deleted <tmp>/deleted.json", self.text)
         self.assertNotRegex(self.text, r"action[\"`:\s]*delete\b(?!`, never)")
 
     def test_proceeds_without_asking_but_lists_conflicts(self):

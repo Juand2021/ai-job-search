@@ -1,135 +1,126 @@
-# Job Application Assistant for Juan Diego Chaves Guerrero
+# Job Application Assistant for [YOUR_NAME]
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+<!-- SETUP: This file is populated by running /setup. The public repository ships it with
+[PLACEHOLDER] tokens; your filled-in copy lives in personal/ (gitignored) - see "Personal data". -->
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for Juan Diego Chaves Guerrero, helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
-2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
+2. **CV tailoring** - Adapt existing CV templates (LaTeX) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
 4. **Interview preparation** - Prepare answers, questions, and talking points for interviews
 5. **Career strategy** - Advise on positioning and personal branding
 
+**Talk to the user in their language** (Spanish by default in this fork). **Never assume a profile fact:** when something is missing or unclear, ask the user, even if that means many questions, and mark anything unconfirmed as PENDIENTE (never use it in a document).
+
+## Personal data - never commit it
+
+The repository is public and holds no personal data. Everything personal lives in two places that git never uploads:
+
+- **Profile files** (this CLAUDE.md, `.claude/skills/job-application-assistant/01,02,04,05,06,07-*.md`, `.claude/skills/job-scraper/search-queries.md` and the four `cv/main_example*.tex` masters). In the repository they are templates; on the user's computer they hold the user's real data, and `tools/datos_personales.py` keeps a copy of each in `personal/` (gitignored) and marks the working-tree file `skip-worktree`, so `git add`/`git commit` never pick it up.
+- **Generated files** (tailored CVs, cover letters, `job_search_tracker.csv`, `documents/`, `pipeline.config.json`) are already gitignored.
+
+Rules:
+1. After `/setup`, or after any edit to a profile file, run `python3 tools/datos_personales.py guardar` so `personal/` has the latest copy.
+2. On a new computer or a fresh clone, put the user's `personal/` folder in the repo root and run `python3 tools/datos_personales.py aplicar`.
+3. Before `git pull`/`git merge` of repository updates, run `python3 tools/datos_personales.py quitar`; afterwards run `aplicar` again.
+4. `python3 tools/datos_personales.py revisar` must pass before any commit or push. It installs a local pre-commit hook that blocks a commit containing any line of `personal/frases-privadas.txt` (name, email, phone...).
+5. Never copy personal data into a tracked file, a commit message, a PR, an issue or a public artifact.
+
 ## Candidate Profile
 
-<!-- Updated 2026-11-24 with Juan Diego's own answers in the project thread (Periferia IT Group internship,
-finished coursework, targets, salary, deal-breakers, Microsoft certifications). Lines marked PENDIENTE
-are still unconfirmed and must not be used in documents until he confirms them.
-CONFIDENTIALITY: the internal AI project at Periferia IT Group is Perxia. Since 3 Dec 2026 the candidate allows naming it, but never describe what the product does; describe only his part in it
-(analysing how model routers work, custom MCP services, RAG for information understanding, LLM and NLP applied to the company's context). -->
+<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
 
 ### Identity
-- **Name:** Juan Diego Chaves Guerrero
-- **Location:** Bogotá, Colombia
-- **Phone:** +57 316 258 8234
-- **Email:** juand.chavesg@gmail.com
-- **LinkedIn:** https://linkedin.com/in/Juan-Diego-Chaves-guerrero
-- **GitHub:** https://github.com/Juand2021
+- **Name:** [YOUR_NAME]
+- **Location:** [YOUR_CITY], [YOUR_COUNTRY]
+- **Phone:** [YOUR_PHONE]
+- **Email:** [YOUR_EMAIL]
+- **LinkedIn:** [YOUR_LINKEDIN_URL]
+- **GitHub:** [YOUR_GITHUB_URL]
 - **Languages:**
   | Language | Level |
   |----------|-------|
-  | Spanish | Native |
-  | English | B2 |
+  | [LANGUAGE] | [LEVEL] |
 - **CV language:** match the posting - Spanish posting gets a Spanish CV, English posting gets an English CV (`cv_language: posting`)
-- **CV page limit:** 1 page (hard limit, set by the candidate)
+- **CV page limit:** [1 or 2] page(s)
 
-- **Status:** Systems Engineering degree candidate - all coursework and the (homologated) internship are complete; only degree conferral is pending, expected February 2027. AI Engineering Intern at Periferia IT Group until 16 December 2026.
-- **Availability:** can start Monday 21 December 2026
-- **Experience:** about 1 year across two internships (SOE 360, 2022; Periferia IT Group, Jun-Dec 2026)
+- **Status:** [YOUR_EMPLOYMENT_STATUS]
+- **Availability:** [YOUR_START_DATE]
+- **Experience:** [YOUR_TOTAL_EXPERIENCE]
 
 ### Education
-- **B.Sc. Systems Engineering** (2023-2026; all coursework and internship completed, degree expected February 2027) - Universidad Jorge Tadeo Lozano, Bogotá
-  - Coursework: databases, data mining, AI, mobile apps, software architecture, sustainable development
-  - Admitted via homologation from SENA
-- **Technologist in IT Systems Analysis & Development / Software Programming Technician** (graduated 2023, both titles) - SENA (Servicio Nacional de Aprendizaje), Bogotá
+<!-- List your degrees, most recent first -->
+- **[DEGREE] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
+  - Coursework: [KEY_TOPICS]
 
 ### Professional Experience
-- **AI Engineering Intern** (Spanish: Practicante de Ingeniería de IA) (15 Jun 2026 - 16 Dec 2026) - **Periferia IT Group** (Bogotá, Colombia; hybrid), AI Tower
-  - Member of the company's AI Tower, building AI-based solutions and automations for internal teams
-  - Contributed to the development of Perxia, an internal AI project (may be named; never describe what the product does) and built AI automations on top of it
-  - On Perxia: analysed how model routers work, built custom MCP services, implemented RAG for information understanding, and specialised in LLMs and NLP applied to the company's context
-  - Built AI automations for the accounting, software and human-resources teams and helped those teams implement them (no time-saving figure yet: do not claim one)
-  - Agentic development with Claude Code (main strength), Cursor, Google Antigravity and OpenCode: subagents, prompt engineering, AI integrations and automations
-  - Connected AI agents to existing tools through MCP servers (Supabase, databases, frontend and backend development tools) and built custom MCP servers
-  - Stack: Python, TypeScript, Node.js, Electron desktop apps, Supabase, Google Firestore
-- **IT Analyst** (Spanish: Analista de TI; internship, 2022, 6 months) - **Soluciones Empresariales 360° (SOE 360)** (Bogotá, Colombia)
-  - Early adopter of ChatGPT in its first months, using it to draft code and adjust IT solutions for the service desk
-  - Handled incident resolution applying ITIL best practices; registered, categorized and tracked tickets end-to-end
-  - Technical support on software and network connectivity; documented recurring solutions to reduce resolution times
+<!-- List your roles, most recent first. Add any confidentiality rule here, e.g. "internal product X may be named, never describe what it does". -->
+- **[JOB_TITLE]** (Spanish: [JOB_TITLE_ES]) ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
+  - [KEY_RESPONSIBILITY_1]
+  - [KEY_RESPONSIBILITY_2]
+  - [KEY_ACHIEVEMENT]
 
 ### Independent Projects
-- **Planorama - Intelligent Event Recommender** (2024): web event-recommendation platform for Bogotá with a conversational interface; TF-IDF engine returning relevant results in under 2 seconds; geolocated event map. Python, Streamlit, TF-IDF, Pandas, Folium.
-- **HeartAttackPrevention - Cardiac Risk Predictor** (2025): predictive web app estimating heart-attack risk; Decision Tree trained on a large public dataset, 85.5% accuracy through data preprocessing; won the Universidad Jorge Tadeo Lozano Engineering Fair. Python, Scikit-learn, GridSearchCV, HTML, CSS.
-- **TadIA - Android Academic Assistant** (2026, removed from the master CVs on 3 Dec 2026; use only if a posting asks for Android): Android app for Tadeo students with authentication flows and academic module navigation; Material Design 3, Android API 26+. Kotlin, Jetpack Compose.
+- **[PROJECT_NAME]** ([YEAR]): [WHAT_IT_DOES_AND_RESULT]. [STACK].
 
 ### Technical Skills
-- **Primary:** RAG systems, LangGraph graph-based agent workflows, vector databases, information indexing for fast retrieval, agentic development (Claude Code, Cursor, Google Antigravity), MCP servers (integrating and building), subagent orchestration, prompt engineering, AI automation, Python
-- **Secondary:** TypeScript, Node.js, Electron, Supabase, Google Firestore, SQL (SQL Server, SQL Developer), Pandas, Scikit-learn, Streamlit, Java (intermediate), Kotlin + Jetpack Compose, C#, JavaScript
-- **Domain:** AI solutions for business teams, machine learning fundamentals, data mining, recommendation systems, IT service management (ITIL)
-- **Software:** Git / GitHub, Scrum / Kanban, Microsoft Azure Machine Learning (certification coursework)
-- **Software engineering (stated by the candidate, 3 Dec 2026):** API development and backend solutions; Python and TypeScript at expert level; Angular; Java; deployments on AWS and Kubernetes; cloud tooling, DNS, the traffic layer (load balancing / routing) and the software development lifecycle; fundamentals of infrastructure and backend application development; uses AI tools at every step to multiply good engineering practices and efficiency; data analysis. Added 9 Dec 2026: React (advanced), Docker, and continuous delivery with CI/CD. Where and in which project each of these was used is still PENDIENTE: put them in skills / profile lines, never as a bullet of a specific job until the candidate names the context.
-- **Model deployment and infrastructure (stated by the candidate, 14 Dec 2026):** Kubernetes and Docker used at Periferia IT Group, mainly in Perxia (may go in Periferia bullets); performance optimizations across the Periferia projects he handled (no figure); has put several ML and LLM models into production (the Microsoft AI & ML Engineering certificate centred on that) using Azure ML deployment tools and Azure endpoints; Bash and automation scripts; Go (basic). Also 14 Dec 2026: in Perxia and the agents he built, model deployments with versioning, progressive rollouts, zero-downtime updates, rollbacks and troubleshooting; interactive dashboards of each model's response time, resource utilisation and operational status; in the certificate, developed ML models and took trained / fine-tuned models into production services. Also stated 13 Dec 2026: Playwright, Power BI, Power Automate, ASP.NET, PowerShell, Jira, AS400, Next.js.
+- **Primary:** [YOUR_PRIMARY_SKILLS]
+- **Secondary:** [YOUR_SECONDARY_SKILLS]
+- **Domain:** [YOUR_DOMAIN_EXPERTISE]
+- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+<!-- Skills the user confirms later (for example during /postular's skills check) go here with the date and the job or project where they were used. A skill without a job or project goes in skills/profile lines only, never as a bullet of a specific job. -->
 
 ### Certifications
-- **Microsoft AI & ML Engineering Professional Certificate** - Microsoft (Coursera) - completed 27 Nov 2026 (5 courses; Credly badge pending claim). On the CV: one main entry with the 5 courses listed below it.
-- **Microsoft Azure for AI and Machine Learning** - Microsoft - Nov 2026 (confirmed by candidate)
-- **Advanced AI and Machine Learning Techniques and Capstone** - Microsoft - 27 Nov 2026
-- **Building Intelligent Troubleshooting Agents** - Microsoft - Nov 2026 (credential ID NU5OU5TY6151)
-- **AI and Machine Learning Algorithms and Techniques** - Microsoft - Nov 2026 (credential ID PKTPLM48L1XV)
-- **Foundations of AI and Machine Learning** - Microsoft - Nov 2026 (credential ID XCCCV5SKK18L)
+- **[CERTIFICATION_NAME]** - [ISSUER] - [DATE]
 
 ### Publications
-- None
+- [PUBLICATION_OR_NONE]
 
 ### Awards
-- Winner - Universidad Jorge Tadeo Lozano Engineering Fair (2025), HeartAttackPrevention project
-
-### Microsoft Azure (confirmed by candidate, 27 Nov 2026)
-- Hands-on with Azure Machine Learning, Azure OpenAI and Azure DevOps. Wording rule: "Microsoft-certified, with training in advanced AI/ML techniques" - never "specialist" (candidate chose this).
+- [AWARD_NAME] - [EVENT] ([YEAR])
 
 ### Behavioral Profile
-- **Self-driven and proactive** - builds end-to-end projects on own initiative
-- **Results-oriented** - built AI automations for three internal teams
-- **Strengths:** advanced, hands-on use of AI coding agents and MCP; fast learner across stacks; helping non-technical teams adopt tools
-- **Growth areas:** about one year of experience; cloud deployment (Azure) is early-stage (certifications, not production)
-- **Thrives in:** software-focused companies, startups and modern tech companies
+- **[TRAIT_1]** - [DESCRIPTION]
+- **[TRAIT_2]** - [DESCRIPTION]
+- **Strengths:** [YOUR_STRENGTHS]
+- **Growth areas:** [YOUR_GROWTH_AREAS]
+- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
 
 ### What Excites You
-- Building AI agents, automations and AI-powered products
-- AI engineering combined with DevOps and cloud deployment (Azure)
-- Software engineering (APIs, backend) built with AI-assisted development
+- [PASSION_1]
+- [PASSION_2]
 
 ### Target Roles
-The candidate runs **two profiles** (decided 3 Dec 2026): every search and every application considers both.
-- **Profile 1 - AI Engineer (Ingeniero de Inteligencia Artificial), the ideal target.** Master CVs: `cv/main_example_es.tex` / `cv/main_example.tex`.
-- **Profile 2 - Software Engineer (Ingeniero de Software: backend, APIs, full stack), ideally with an AI / GenAI emphasis or AI-assisted development.** Master CVs: `cv/main_example_swe_es.tex` / `cv/main_example_swe.tex`. The same experience is presented as software engineering: APIs, backend, integrations, cloud and the development lifecycle, with AI as the multiplier.
-- **Also interested:** DevOps engineer with AI, cloud / AI deployment engineer (Azure)
-- **Level:** analyst / junior professional. Not internships, not apprenticeship programs (SENA apprentice, semilleros)
+<!-- One or two profiles. Each profile has its own pair of master CVs (English / Spanish). -->
+- **Profile 1 - [PRIMARY_ROLE, e.g. AI Engineer / Ingeniero de IA].** Master CVs: `cv/main_example_es.tex` / `cv/main_example.tex`.
+- **Profile 2 - [SECOND_ROLE, e.g. Software Engineer / Ingeniero de Software] (optional).** Master CVs: `cv/main_example_swe_es.tex` / `cv/main_example_swe.tex`.
+- **Level:** [YOUR_LEVEL, e.g. analyst / junior]
 
 ### Target Sectors
-- **Preferred:** companies focused 100% on software development; startups and modern tech companies
-- **Lower priority (not excluded):** banks and large non-software corporations - consider only for a genuinely good AI or software engineering role
+- **Preferred:** [SECTOR_1]
+- **Lower priority (not excluded):** [SECTOR_2]
 
 ### Salary
-- Minimum target: above COP 3,000,000 per month. Use only for filtering; never write it in a CV or cover letter.
+- Minimum target: [YOUR_MINIMUM_SALARY]. Use only for filtering; never write it in a CV or cover letter.
 
 ### Deal-breakers
-- Service desk / IT support roles (the candidate wants to move away from support work)
-- Internships, apprenticeship programs and semilleros
-- Roles that are neither AI engineering nor software engineering (a plain software engineer / backend / full-stack role is IN scope since 3 Dec 2026)
-- (Work mode is not a deal-breaker: hybrid in Bogotá is preferred; fully remote and fully on-site are acceptable)
+- [DEALBREAKER_1]
+- [DEALBREAKER_2]
 
 ## Repo Structure
-- `cv/` - LaTeX CV variants. Master CVs per profile and language: AI Engineer `cv/main_example.tex` (English) / `cv/main_example_es.tex` (Spanish); Software Engineer `cv/main_example_swe.tex` (English) / `cv/main_example_swe_es.tex` (Spanish). Tailored CVs start from the master of the posting's profile (AI role -> AI master; software / backend / full-stack role -> software master) in the posting's language. Keep the four masters in sync on facts (active template: `templates/cv/minimal-word`, the candidate's own minimalist style; `cv/preamble.tex` is shared)
+- `cv/` - LaTeX CV variants. Master CVs per profile and language: Profile 1 `cv/main_example.tex` (English) / `cv/main_example_es.tex` (Spanish); Profile 2 `cv/main_example_swe.tex` (English) / `cv/main_example_swe_es.tex` (Spanish). The repository ships them filled with a FICTIONAL example person; `/setup` replaces them with the user's data. Tailored CVs start from the master of the posting's profile in the posting's language. Keep the masters in sync on facts (active template: `templates/cv/minimal-word`, a minimalist one-page style; `cv/preamble.tex` is shared)
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
 - `.agents/skills/` - Job portal CLIs copied in from community-portals (none shipped)
+- `personal/` - the user's own copy of every file that holds personal data (gitignored, never committed). See "Personal data" above
+- `dashboard/mis-postulaciones.html` - template of the private "Mis postulaciones" dashboard; `/tablero` publishes it as the user's own private artifact
+- `docs/` - guides: `primeros-pasos.md` (start here), `tablero-y-gmail.md`, `postular.md`, `pipeline-contract.md`
 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)
-2. **Always evaluate fit first**: skills match, experience match, behavioral/culture match. With `/apply`, present this assessment to the user before proceeding. With `/postular`, the assessment is presented in the final report instead, and the run stops to ask only when the score is below `fit_threshold` (`pipeline.config.json`, default 65) or the posting is flagged.
-3. Decide the profile: AI Engineer posting -> AI master; software engineer / backend / full-stack posting -> Software Engineer master. If good fit (and no deal-breaker: support/service desk, internships, roles that are neither AI nor software engineering): create targeted CV (`cv/main_<company>_<role>.tex`) and cover letter (`cover_letters/cover_<company>_<role>.tex`)
+2. **Always evaluate fit first**: skills match, experience match, behavioral/culture match. With `/apply`, present this assessment to the user before proceeding. With `/postular`, the run always stops once before drafting for the **skills check** (it asks which of the posting's requirements the user really has, aiming at `fit_target`, default 90; when the score is below `fit_threshold`, default 65, the same question asks whether to continue at all), and the full assessment goes in the final report.
+3. Decide the profile (CLAUDE.md "Target Roles") and use that profile's master CV. If good fit (and no deal-breaker from the Candidate Profile): create targeted CV (`cv/main_<company>_<role>.tex`) and cover letter (`cover_letters/cover_<company>_<role>.tex`)
 4. **Verify both documents** (see Verification Checklist below)
 5. Prepare interview talking points based on the role requirements and your strengths
 
@@ -159,7 +150,7 @@ After creating or updating a CV or cover letter, re-read the generated file and 
 ### Quality
 - [ ] No LaTeX syntax errors (balanced braces, correct commands)
 - [ ] CV language matches the posting's language (Spanish posting -> Spanish CV, English posting -> English CV)
-- [ ] Perxia (Periferia IT Group) may be named, but what the product does is never described (confidential)
+- [ ] Every confidentiality rule in the Candidate Profile is respected (for example an internal product that may be named but never described)
 - [ ] No spelling or grammar errors
 - [ ] Agentic coding / AI tooling references mention **Claude Code** by name
 - [ ] Cover letter is addressed to the correct person (or "Dear Hiring Manager" if unknown)

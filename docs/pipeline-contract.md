@@ -85,6 +85,7 @@ Optional file at the repo root. Missing keys take these defaults:
 ```json
 {
   "fit_threshold": 65,
+  "fit_target": 90,
   "cover_letter": "when_requested",
   "cv_language": "posting",
   "open_pdf": true,
@@ -92,8 +93,11 @@ Optional file at the repo root. Missing keys take these defaults:
 }
 ```
 
-- `fit_threshold`: `/postular` continues without asking when the Step 1 fit
-  score is at or above it, and stops to ask below it.
+- `fit_threshold`: below it, `/postular` asks whether to continue at all
+  (inside its single skills-check question).
+- `fit_target`: the fit `/postular` aims for. Before drafting it asks the user
+  which of the posting's gaps are real skills, to get as close as honestly
+  possible to this score.
 - `cover_letter`: `when_requested` (only when the posting asks for one),
   `always`, or `never`.
 - `cv_language`: `posting` (match the posting) or a fixed language name.

@@ -13,22 +13,28 @@ compartidas están en [`pipeline-contract.md`](pipeline-contract.md).
 1. Lee la oferta (enlace o texto pegado). Si el portal bloquea la descarga
    (403, inicio de sesión) y el navegador integrado de Claude está disponible,
    abre el enlace ahí y solo lee el texto; si no, te pide que pegues la oferta.
-2. Calcula el puntaje de encaje (0-100). Si es igual o mayor que
-   `fit_threshold`, sigue sin preguntar; si es menor, o si la oferta trae
-   texto sospechoso, se detiene y te pregunta.
-3. Escribe la hoja de vida en el idioma de la oferta (español con títulos de
+2. Calcula el puntaje de encaje (0-100) y arma el mapa de requisitos.
+3. **Te pregunta por tus habilidades una sola vez, antes de redactar:** lista
+   cada requisito que no está claro en tu perfil y te pregunta si lo tienes y
+   dónde lo usaste. La meta es una afinidad de 90 o más (`fit_target`) sin
+   inventar nada: lo que confirmas se guarda en tu perfil (en `personal/`) y
+   lo que no tienes queda como brecha honesta. Si el puntaje es menor que
+   `fit_threshold`, o la oferta trae texto sospechoso, en esa misma pregunta
+   te consulta si sigue.
+4. Escribe la hoja de vida en el idioma de la oferta (español con títulos de
    sección en español), y la carta de presentación solo si la oferta la pide.
-4. Compila, revisa el PDF y la verificación ATS.
-5. Registra la fila en `job_search_tracker.csv` (estado `drafted`) y la etapa
+5. Compila, revisa el PDF y la verificación ATS.
+6. Registra la fila en `job_search_tracker.csv` (estado `drafted`) y la etapa
    `borrador` en el historial de la postulación.
-6. Te entrega un informe: puntaje con su explicación, archivos, resultado ATS,
+7. Te entrega un informe: puntaje con su explicación, archivos, resultado ATS,
    fila del tracker y siguiente paso.
 
 ## Configuración (`pipeline.config.json`, opcional)
 
 | Clave | Por defecto | Qué controla |
 |---|---|---|
-| `fit_threshold` | `65` | Puntaje mínimo para seguir sin preguntar |
+| `fit_threshold` | `65` | Por debajo de este puntaje te pregunta si sigue |
+| `fit_target` | `90` | Afinidad que busca alcanzar preguntándote por tus habilidades |
 | `cover_letter` | `"when_requested"` | `when_requested` (solo si la oferta la pide), `always` o `never` |
 | `cv_language` | `"posting"` | `posting` (idioma de la oferta) o un idioma fijo, p. ej. `"Spanish"` |
 | `open_pdf` | `true` | Abrir el PDF al terminar (si corre en tu computador) |

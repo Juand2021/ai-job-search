@@ -387,8 +387,8 @@ Personalise the contact line and the signature inside the file's LaTeX template:
 ### 7. Update `07-interview-prep.md` *(Path B and C; skip if Path A populated it)*
 Create STAR examples from their actual experience (at least 3-4 examples). Path A leaves STAR stubs under "## STAR Candidates (Complete Manually)" rather than full examples; if any stubs are present, mention them in Step 4 so the user knows to flesh them out.
 
-### 8. Update `cv/main_example.tex`
-Replace placeholder personal data with their actual name, contact info, and add their education and most recent experience entries.
+### 8. Update the master CVs (`cv/main_example*.tex`)
+The repository ships four masters filled with a FICTIONAL example person (Profile 1 English/Spanish: `main_example.tex` / `main_example_es.tex`; Profile 2: `main_example_swe.tex` / `main_example_swe_es.tex`). Rewrite every master the user needs with their actual name, contact info, profile, skills, experience, projects, education and certifications - never keep a fictional fact. If the user has only one target profile, write the Profile 1 masters and tell them the Profile 2 masters are unused. Compile each to confirm it fits the page limit.
 
 ### 9. Generate `.claude/skills/job-scraper/search-queries.md`
 Replace all placeholder tokens in the search queries file with the user's actual information from Section 9 (or the equivalent follow-up questions in Path A's Step A7):
@@ -401,6 +401,9 @@ Replace all placeholder tokens in the search queries file with the user's actual
   - Priority 2: Their domain expertise
   - Priority 3: Adjacent roles they could pivot into
   - Priority 4: Broader roles (wider net)
+
+### 10. Save the private copy (always, last)
+Run `python3 tools/datos_personales.py guardar` (on Windows, `python`). It copies every personalized profile file into `personal/` (gitignored) and hides the working-tree file from git, so the user's data never reaches the public repository. Then ask the user for the phrases that identify them (full name, email, phone, LinkedIn handle...) and write them, one per line, to `personal/frases-privadas.txt`; run `python3 tools/datos_personales.py revisar` and report its result. Tell the user to back up the `personal/` folder (for example to a private cloud drive): it is the only copy of their profile outside this computer.
 
 ---
 

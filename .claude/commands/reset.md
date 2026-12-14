@@ -4,6 +4,8 @@ You are resetting parts of the job search framework back to a blank state so the
 
 **This command is destructive.** Nothing is deleted until the user explicitly confirms. Follow these steps exactly in order.
 
+**Private copy:** the user's own copy of the profile files in `personal/` (see CLAUDE.md "Personal data") is not touched by this command. Say so in the final summary: running `python3 tools/datos_personales.py aplicar` brings the old profile back, and the user deletes `personal/` themselves if they want it gone.
+
 ---
 
 ## Step 0: Parse Scope from Arguments

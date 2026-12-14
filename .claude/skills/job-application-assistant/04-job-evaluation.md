@@ -1,5 +1,5 @@
 ---
-framework_version: 1.2.7
+framework_version: 1.2.8
 ---
 
 # Job Evaluation Framework
@@ -48,18 +48,20 @@ Judge the level comparison the same way you judge everything else in this framew
 
 ## Candidate Deal-breakers and Priorities - run before scoring
 
-Set by Juan Diego on 2026-11-24. A posting that hits a hard deal-breaker is **not scored and not drafted**; report it with the quoted line.
+<!-- SETUP: /setup fills this table from the candidate's own deal-breakers (CLAUDE.md "Deal-breakers"). Never guess a row: ask the candidate. -->
+
+A posting that hits a hard deal-breaker is **not scored and not drafted**; report it with the quoted line.
 
 | Posting | Verdict |
 |---|---|
-| Service desk, help desk, mesa de ayuda, mesa de servicio, IT support / soporte TI as the main job | **FAIL** |
-| Internship, práctica, practicante, aprendiz, SENA apprentice program, semillero, trainee program | **FAIL** |
-| Role that is neither AI engineering nor software engineering (backend, APIs, full stack, software development) | **FAIL** |
-| Software engineer / backend / full-stack role without AI | **PROCEED** - Profile 2 (Software Engineer); use the software master CV. A software role with AI / GenAI emphasis is the best case of Profile 2 |
-| Stated salary clearly below COP 3,000,000 / month | **FAIL** (if no salary is stated, proceed and note it) |
-| Bank or large non-software corporation, AI engineering role | **PROCEED, lower priority** - subtract 10 from Career Alignment and say so |
-| Software company, startup or modern tech company | Preferred - note as a positive |
-| Fully on-site or fully remote | **PASS** - hybrid in Bogotá is preferred, but the candidate confirmed both are acceptable |
+| [DEALBREAKER_1, e.g. "Service desk / IT support as the main job"] | **FAIL** |
+| [DEALBREAKER_2, e.g. "Internship, apprenticeship or trainee program"] | **FAIL** |
+| [ROLE_OUTSIDE_YOUR_TARGET_PROFILES] | **FAIL** |
+| Role that matches your second target profile, if you have one (CLAUDE.md "Target Roles") | **PROCEED** - use that profile's master CV |
+| Stated salary clearly below [YOUR_MINIMUM_SALARY] | **FAIL** (if no salary is stated, proceed and note it) |
+| [LOWER_PRIORITY_EMPLOYER_TYPE] | **PROCEED, lower priority** - subtract 10 from Career Alignment and say so |
+| [PREFERRED_EMPLOYER_TYPE] | Preferred - note as a positive |
+| [WORK_MODE_RULE, e.g. "Fully remote or on-site: PASS, hybrid preferred"] | **PASS** |
 
 ## Scoring Dimensions
 
@@ -75,12 +77,11 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** RAG, LangGraph / graph-based agents, vector databases and indexing, AI coding agents (Claude Code - strongest, Cursor, Google Antigravity), MCP servers (integrating and building), subagents, AI automations and integrations, Python
-**Moderate match areas:** TypeScript, Node.js, Electron, Supabase, Firestore, SQL, Pandas, Scikit-learn / ML fundamentals, Java, Kotlin, C#, JavaScript, Git, Scrum
-**Software engineering (Profile 2, stated by the candidate 3 Dec 2026):** API development, backend solutions, Python and TypeScript (expert), Angular, Java, deployments on AWS and Kubernetes, cloud tools, DNS, traffic layer, software development lifecycle, AI-assisted engineering practices, data analysis. Count them as matches; the job or project where AWS / Kubernetes / Angular were used is still PENDIENTE, so they score as moderate (skills, not documented production experience).
-**Stated by the candidate 9 Dec 2026:** React (advanced), Docker, CI/CD (continuous delivery implementations). Count them as matches at moderate weight (skills, job or project still PENDIENTE).
-**Stated by the candidate 14 Dec 2026:** Kubernetes and Docker at Periferia (Perxia) - strong; deploying ML and LLM models to production with Azure ML tools and endpoints - moderate-strong; performance optimization; Bash scripting; Go (basic) - partial. Also 14 Dec: model versioning, progressive rollouts, zero-downtime updates, rollback and troubleshooting in Perxia - strong; model performance dashboards (latency, resources, status) - strong; fine-tuned models to production (certificate) - moderate.
-**Weak match areas:** GCP, deep learning frameworks (PyTorch/TensorFlow), large-scale MLOps platforms beyond Azure ML - not confirmed. Treat as honest gaps, never claim them.
+**Strong match areas:** [YOUR_PRIMARY_SKILLS]
+**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
+**Weak match areas:** [SKILLS_YOU_LACK]
+
+When the candidate confirms a new skill during `/postular`'s skills check, add it here with the date and where it was used (job or project), so the next evaluation counts it.
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
@@ -92,11 +93,10 @@ Does work history align with what they're looking for? Match on the function and
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** AI engineering / AI automation inside a company (Periferia IT Group AI Tower, Jun-Dec 2026)
-**Moderate:** software development with AI agents (TypeScript, Node.js, Electron, Supabase); ML and data projects (personal/academic)
-**Moderate (Profile 2):** software / backend engineering - the Periferia work was software built with AI (TypeScript, Node.js, Electron, Supabase, MCP servers), plus SENA software development training
-**Entry-level:** DevOps with AI, cloud / AI deployment (Azure) - interest and certifications, no production experience
-**Total experience:** about 1 year across two internships. Postings asking 1-2 years are a fair stretch; 3+ years is a real gap to address honestly.
+**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
+**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
+**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Total experience:** [YOUR_TOTAL_YEARS_OF_EXPERIENCE]
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -127,20 +127,19 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- Land a full-time AI Engineer role (analyst / junior level) - the primary target
-- Or a Software Engineer role (backend, APIs, full stack), ideally with AI / GenAI emphasis - the second profile, fully in scope since 3 Dec 2026
-- Grow toward AI + DevOps / cloud deployment (Azure) roles, always AI-related
-- Work at a software-focused company, startup or modern tech company
+- [YOUR_CAREER_GOAL_1]
+- [YOUR_CAREER_GOAL_2]
+- [YOUR_CAREER_GOAL_3]
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: building AI agents, automations, MCP integrations and AI-powered tools
-- Tasks that drain: service desk / IT support work (a deal-breaker)
+- Tasks that energize: [YOUR_ENERGIZING_TASKS]
+- Tasks that drain: [YOUR_DRAINING_TASKS]
 - Non-task factors: leadership style, department culture, company values, degree of autonomy
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: minimum salary above COP 3,000,000 per month (filter only; never put it in a document)
-- **Flexibility**: hybrid in Bogotá preferred, remote or on-site acceptable; available from Monday 21 December 2026
-- **Professional development**: deepen AI engineering; add DevOps and Azure cloud deployment
+- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
+- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
+- **Professional development**: [YOUR_GROWTH_PRIORITIES]
 
 ### 6. Salary Benchmark (Optional)
 

@@ -106,11 +106,11 @@ Also read the most recent existing CV and cover letter files for concrete struct
 The CV has to read as if it were written for this posting, without one claim the profile does not back. Build this map first, keep it in working memory, and write the CV from it:
 
 1. **List the posting's requirements in its own words**, one row each, split into `required` (must-have, "indispensable", "requisitos") and `preferred` (nice-to-have, "deseable", "plus"). Keep the posting's exact term (`LangChain`, `Azure OpenAI`, `agentes de IA`, `CI/CD`), not a paraphrase. Order them as the posting stresses them: title and first bullets first.
-2. **Find the evidence for each row** in the three sources of truth (`01-candidate-profile.md`, the master CV in the CV's language, CLAUDE.md's Candidate Profile). Mark each row `fuerte` (done in a job or shipped project), `parcial` (coursework, certification, adjacent tool) or `brecha` (nothing). Note where the evidence lives (Periferia bullet, a project, a certification).
+2. **Find the evidence for each row** in the three sources of truth (`01-candidate-profile.md`, the master CV in the CV's language, CLAUDE.md's Candidate Profile). Mark each row `fuerte` (done in a job or shipped project), `parcial` (coursework, certification, adjacent tool) or `brecha` (nothing). Note where the evidence lives (a job bullet, a project, a certification).
 3. **Write the CV from the map, in this order of effort:**
    - **Profile line and headline:** name the posting's role in the posting's language where the profile supports it (the candidate accepted "Ingeniero de IA" / "AI Engineer" and, for Profile 2, "Ingeniero de Software" / "Software Engineer"), then the 3 strongest `fuerte` matches to this posting's top requirements, in the posting's terms.
    - **Key skills:** reorder so the posting's required terms come first, in the posting's spelling; drop skills the posting does not care about when space is needed. Never add a skill with no evidence row.
-   - **Experience bullets:** reorder each role's bullets so the ones that prove the top requirements come first; rewrite them with the posting's terms where the fact stays identical (for example "automatizaciones de IA" -> "agentes de IA" only if the bullet really was an agent). The Periferia internal project stays unnamed (confidential): describe what was built, the tools and the stack.
+   - **Experience bullets:** reorder each role's bullets so the ones that prove the top requirements come first; rewrite them with the posting's terms where the fact stays identical (for example "automatizaciones de IA" -> "agentes de IA" only if the bullet really was an agent). Respect the confidentiality rules in the Candidate Profile: describe what was built, the tools and the stack.
    - **Projects and certifications:** keep the ones that cover a requirement no job bullet covers; cut the rest first when the page is full.
    - **`parcial` rows** may appear with honest wording ("formación certificada en Azure Machine Learning", "en cursos"), never as job experience.
    - **`brecha` rows** stay out of the CV. List them in the final report so the user knows what an interviewer may ask.
@@ -128,8 +128,8 @@ The CV has to read as if it were written for this posting, without one claim the
 - **Pick the profile first** (CLAUDE.md "Target Roles"): an AI engineering posting uses the AI Engineer masters; a software engineer / backend / full-stack / developer posting uses the Software Engineer masters, even when it mentions AI. Then start from that profile's master in the CV's language (AI: `cv/main_example_es.tex` / `cv/main_example.tex`; Software: `cv/main_example_swe_es.tex` / `cv/main_example_swe.tex`) and follow the active template in `05-cv-templates.md`. Name the profile used in the final report
 - Tailor the profile statement and experience bullets to the specific role
 - Reframe skills and achievements to match job requirements
-- Keep to the **CV page limit** in CLAUDE.md's Identity section (this profile: **1 page**)
-- Perxia (Periferia IT Group) may be named, but never describe what the product does; describe only the candidate's part in it, the tools and the stack
+- Keep to the **CV page limit** in CLAUDE.md's Identity section (default: **1 page**)
+- Respect every confidentiality rule in CLAUDE.md's Candidate Profile (for example an internal product that may be named but never described): describe only the candidate's part in it, the tools and the stack
 - **Grounding Audit:** Before writing to disk, audit all tailored bullet points against the union of three sources: `.claude/skills/job-application-assistant/01-candidate-profile.md` + the master CV (`cv/main_example.tex`, English; `cv/main_example_es.tex`, Spanish) + `CLAUDE.md`'s Candidate Profile section to verify that all dates, roles, and metrics match exactly (zero profile drift or fabrication).
 
 ### Cover Letter (`cover_letters/cover_<company>_<role><COVER_EXT>`)

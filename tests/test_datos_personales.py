@@ -69,6 +69,22 @@ class DatosPersonales(unittest.TestCase):
         self.assertTrue((self.tmp / "personal" / "frases-privadas.txt").is_file())
         self.assertIn("Persona Real", (self.tmp / PROFILE).read_text(encoding="utf-8"))
 
+    def test_dot_claude_files_are_kept_under_visible_claude_folder(self):
+        rel = ".claude/skills/job-application-assistant/01-candidate-profile.md"
+        target = self.tmp / rel
+        target.parent.mkdir(parents=True)
+        target.write_text("template\n", encoding="utf-8")
+        run(self.tmp, "git", "add", "-A")
+        run(self.tmp, "git", "commit", "-qm", "skill template")
+        target.write_text("real\n", encoding="utf-8")
+        self.tool("guardar")
+        kept = self.tmp / "personal" / "claude" / "skills" / "job-application-assistant" / "01-candidate-profile.md"
+        self.assertEqual(kept.read_text(encoding="utf-8"), "real\n")
+        self.tool("quitar")
+        self.assertEqual(target.read_text(encoding="utf-8"), "template\n")
+        self.tool("aplicar")
+        self.assertEqual(target.read_text(encoding="utf-8"), "real\n")
+
     def test_hook_blocks_private_phrase_and_revisar_flags_it(self):
         (self.tmp / "personal").mkdir()
         (self.tmp / "personal" / "frases-privadas.txt").write_text("# comentario\nPersona Real\n", encoding="utf-8")

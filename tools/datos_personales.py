@@ -65,6 +65,19 @@ exec python tools/datos_personales.py hook
 """
 
 
+def personal_rel(rel: str) -> str:
+    """Where a profile file is kept inside personal/. `.claude/...` is stored as
+    `claude/...`: a visible folder name, and one that tools refusing to write
+    under `.claude` can still create."""
+    return "claude/" + rel[len(".claude/"):] if rel.startswith(".claude/") else rel
+
+
+def find_personal(base: Path, rel: str) -> Path:
+    """The copy of `rel` under `base`, accepting the older `.claude/` layout."""
+    preferred = base / personal_rel(rel)
+    return preferred if preferred.is_file() or not (base / rel).is_file() else base / rel
+
+
 def git(root: Path, *args: str, check: bool = True) -> str:
     result = subprocess.run(
         ["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace"
@@ -122,7 +135,7 @@ def cmd_estado(root: Path) -> int:
     for rel in PROFILE_FILES:
         state = "personalizado" if personalized(root, rel) else "plantilla"
         seen = "no" if is_hidden(root, rel) else "SI"
-        copy = "si" if (personal / rel).is_file() else "no"
+        copy = "si" if find_personal(personal, rel).is_file() else "no"
         print(f"{rel:<70} {state:<13} {seen:<10} {copy}")
     phrases = load_phrases(root)
     print(f"\nfrases privadas vigiladas: {len(phrases)} (personal/{PHRASES_FILE})")
@@ -136,7 +149,7 @@ def cmd_guardar(root: Path) -> int:
     for rel in PROFILE_FILES:
         if not personalized(root, rel):
             continue
-        dest = root / PERSONAL_DIR / rel
+        dest = root / PERSONAL_DIR / personal_rel(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / rel, dest)
         set_hidden(root, rel, True)
@@ -153,13 +166,13 @@ def cmd_aplicar(root: Path, source: Path | None) -> int:
         return 1
     applied = 0
     for rel in PROFILE_FILES:
-        origin = src / rel
+        origin = find_personal(src, rel)
         if not origin.is_file():
             continue
         shutil.copyfile(origin, root / rel)
         set_hidden(root, rel, True)
         if source is not None:
-            dest = root / PERSONAL_DIR / rel
+            dest = root / PERSONAL_DIR / personal_rel(rel)
             dest.parent.mkdir(parents=True, exist_ok=True)
             if origin.resolve() != dest.resolve():
                 shutil.copyfile(origin, dest)
